@@ -491,6 +491,199 @@
     place();
   })();
 
+  // ---------- Слайд 5: серебряный рельеф, курсор — фонарь ----------
+  // Из яркости картинки считается рельеф (нормали), и свет от курсора
+  // скользит по выпуклостям: тени, блики на металле, снизу — красный отсвет.
+  (() => {
+    const root = document.querySelector('.relief');
+    if (!root) return;
+
+    const canvas = root.querySelector('.relief__canvas');
+    const img = root.querySelector('.relief__img');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const gl = canvas.getContext('webgl', { antialias: false });
+    if (!gl) return; // без WebGL остаётся обычная картинка
+
+    const s = {
+      lx: 0.5, ly: 0.35, tx: 0.5, ty: 0.35,   // свет, доли ширины/высоты
+      power: 0, powerT: 0,                    // яркость фонаря
+      lastMove: -1e9,
+    };
+
+    const VERT = `
+      attribute vec2 aPos;
+      void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+    `;
+
+    const FRAG = `
+      precision highp float;
+      uniform vec2 uRes;          // размер canvas, px
+      uniform vec2 uImg;          // размер картинки, px
+      uniform sampler2D uTex;
+      uniform vec2 uLight;        // свет, px canvas (отсчёт сверху)
+      uniform float uPower;       // 0..1
+      uniform float uTime;
+
+      // cover: картинка заполняет слайд
+      vec2 toUv(vec2 p) {
+        float s = max(uRes.x / uImg.x, uRes.y / uImg.y);
+        vec2 size = uImg * s;
+        return (p - (uRes - size) * 0.5) / size;
+      }
+
+      float height(vec2 uv) {
+        vec3 c = texture2D(uTex, uv).rgb;
+        return dot(c, vec3(0.299, 0.587, 0.114));
+      }
+
+      void main() {
+        vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+        vec2 uv = toUv(p);
+        vec3 albedo = texture2D(uTex, uv).rgb;
+
+        // Нормаль рельефа по Собелю
+        vec2 t = 2.0 / uImg;
+        float tl = height(uv + vec2(-t.x, -t.y)), tc = height(uv + vec2(0.0, -t.y)), tr = height(uv + vec2(t.x, -t.y));
+        float ml = height(uv + vec2(-t.x, 0.0)),                                         mr = height(uv + vec2(t.x, 0.0));
+        float bl = height(uv + vec2(-t.x, t.y)),  bc = height(uv + vec2(0.0, t.y)),  br = height(uv + vec2(t.x, t.y));
+        float dx = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
+        float dy = (bl + 2.0 * bc + br) - (tl + 2.0 * tc + tr);
+        vec3 n = normalize(vec3(-dx * 2.4, dy * 2.4, 1.0));   // y вверх
+
+        float minDim = min(uRes.x, uRes.y);
+
+        // Фонарь над рельефом
+        vec3 L = vec3(uLight - p, minDim * 0.28);
+        float dist = length(L.xy);
+        vec3 l = normalize(vec3(L.x, -L.y, L.z));      // y вверх, как у нормали
+        float diff = max(dot(n, l), 0.0);
+        vec3 h = normalize(l + vec3(0.0, 0.0, 1.0));
+        float spec = pow(max(dot(n, h), 0.0), 48.0);
+        float att = 1.0 / (1.0 + pow(dist / (minDim * 0.42), 2.0));
+
+        // Красный отсвет снизу, медленно дышит
+        float pulse = 0.55 + 0.45 * sin(uTime * 1.3);
+        vec3 R = vec3(uRes.x * 0.5 - p.x, -(uRes.y * 1.15 - p.y), minDim * 0.2);
+        vec3 r = normalize(R);
+        float rdiff = max(dot(n, r), 0.0);
+        float ratt = smoothstep(uRes.y * 1.1, uRes.y * 0.2, length(vec2(uRes.x * 0.5, uRes.y * 1.15) - p));
+
+        vec3 col = albedo * 0.16;                                         // почти темно
+        col += albedo * diff * att * 1.55 * uPower;                       // свет фонаря
+        col += vec3(1.0, 0.96, 0.88) * spec * att * 1.2 * uPower;         // блики на серебре
+        col += albedo * vec3(0.95, 0.06, 0.04) * rdiff * ratt * pulse * 0.6;
+
+        // виньетка
+        vec2 q = p / uRes - 0.5;
+        col *= 1.0 - dot(q, q) * 0.9;
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      return sh;
+    };
+
+    let U = null;
+    const setup = () => {
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'aPos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+
+      U = {};
+      ['uRes', 'uImg', 'uTex', 'uLight', 'uPower', 'uTime'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+      gl.uniform1i(U.uTex, 0);
+      gl.uniform2f(U.uImg, img.naturalWidth, img.naturalHeight);
+    };
+
+    let dpr = 1;
+    const resize = () => {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(root.clientWidth * dpr);
+      canvas.height = Math.round(root.clientHeight * dpr);
+      if (!U) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(U.uRes, canvas.width, canvas.height);
+    };
+
+    root.addEventListener('pointermove', (e) => {
+      const r = root.getBoundingClientRect();
+      s.tx = (e.clientX - r.left) / r.width;
+      s.ty = (e.clientY - r.top) / r.height;
+      s.lastMove = performance.now();
+    });
+
+    let visible = false, raf = 0;
+    const start = performance.now();
+    const frame = (now) => {
+      raf = 0;
+      const t = (now - start) / 1000;
+
+      // Без курсора фонарь сам медленно обходит рельеф
+      if (!reduce && now - s.lastMove > 2500) {
+        s.tx = 0.5 + 0.3 * Math.cos(t * 0.35);
+        s.ty = 0.42 + 0.22 * Math.sin(t * 0.5);
+      }
+      const k = reduce ? 1 : 0.08;
+      s.lx += (s.tx - s.lx) * k;
+      s.ly += (s.ty - s.ly) * k;
+      s.power += (s.powerT - s.power) * (reduce ? 1 : 0.03);
+
+      if (U) {
+        gl.uniform2f(U.uLight, s.lx * canvas.width, s.ly * canvas.height);
+        gl.uniform1f(U.uPower, s.power);
+        gl.uniform1f(U.uTime, reduce ? 0 : t);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      if (visible) raf = requestAnimationFrame(frame);
+    };
+    const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+    // Фонарь «загорается», когда слайд появляется на экране
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      s.powerT = entry.intersectionRatio > 0.5 ? 1 : 0.25;
+      if (visible) run();
+    }, { threshold: [0, 0.5, 1] }).observe(root);
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    const ready = img.complete && img.naturalWidth
+      ? Promise.resolve()
+      : new Promise((res, rej) => { img.addEventListener('load', res, { once: true }); img.addEventListener('error', rej, { once: true }); });
+
+    ready.then(() => {
+      setup();
+      resize();
+      root.classList.add('is-gl');
+      run();
+    }).catch(() => { /* без WebGL остаётся обычная картинка */ });
+  })();
+
   // ---------- Меню: переход к слайду ----------
   // Слайды «прилипают» к верху окна, поэтому обычный якорь может промахнуться:
   // считаем исходное место слайда в потоке страницы и прокручиваем туда.

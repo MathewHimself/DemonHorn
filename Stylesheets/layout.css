@@ -402,3 +402,57 @@ button { font: inherit; color: inherit; cursor: pointer; }
   line-height: 1;
   text-transform: uppercase;
 }
+
+/* ---------- Слайд 5. Рогатый бог ---------- */
+.relief {
+  background: var(--black);
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.relief__img,
+.relief__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.relief__img {
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+
+.relief__canvas { display: none; }
+
+/* Когда WebGL работает — рисует canvas, картинка остаётся только источником */
+.relief.is-gl .relief__canvas { display: block; }
+.relief.is-gl .relief__img { visibility: hidden; }
+
+.relief__caption {
+  position: absolute;
+  left: max(16px, var(--u) * 80);
+  bottom: max(16px, var(--u) * 72);
+  display: flex;
+  flex-direction: column;
+  gap: max(6px, var(--u) * 12);
+  color: var(--white);
+  pointer-events: none;
+}
+
+.relief__title {
+  font-size: max(16px, var(--u) * 30);
+  line-height: 0.862;
+  text-transform: uppercase;
+}
+
+.relief__note,
+.relief__hint {
+  font-size: max(12px, var(--u) * 18);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.relief__note { opacity: 0.7; }
+.relief__hint { color: var(--red); }
