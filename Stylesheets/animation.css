@@ -1,42 +1,80 @@
 /* Переходы и анимации. */
 
-/* Рог плавно парит вверх-вниз */
-.horn {
-  animation: horn-float var(--float-duration) ease-in-out infinite alternate;
+/* Первый экран: рог чуть приподнимается под курсором, касание — вспышка гнева */
+.hero__horn img { transition: transform 0.6s cubic-bezier(0.22, 0.8, 0.25, 1), filter 0.6s ease; }
+.hero__horn:hover img { transform: translateY(calc(var(--u) * -10)) rotate(-0.6deg); }
+.hero__horn.is-touched img { animation: horn-take 1.4s ease-out; }
+.hero__touch { transition: color 0.3s ease; }
+
+@keyframes horn-take {
+  0%   { transform: translate(0, 0) rotate(0); filter: drop-shadow(0 0 0 rgba(235, 11, 11, 0)); }
+  8%   { transform: translate(calc(var(--u) * -6), 0) rotate(-1deg); }
+  16%  { transform: translate(calc(var(--u) * 6), 0) rotate(1deg); }
+  24%  { transform: translate(calc(var(--u) * -4), 0) rotate(-0.5deg); filter: drop-shadow(0 0 calc(var(--u) * 40) rgba(235, 11, 11, 0.75)); }
+  32%  { transform: translate(0, 0) rotate(0); }
+  100% { transform: translate(0, 0) rotate(0); filter: drop-shadow(0 0 0 rgba(235, 11, 11, 0)); }
 }
 
-/* …и слегка покачивается из стороны в сторону */
-.horn__img {
-  animation: horn-sway var(--sway-duration) ease-in-out infinite alternate;
+/* Огам FERG прочерчивается, когда экран доходит до блока */
+.concept__ogham path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.6, 0, 0.3, 1);
 }
 
-@keyframes horn-sway {
-  from { transform: rotate(calc(var(--sway-angle) * -1)); }
-  to   { transform: rotate(var(--sway-angle)); }
-}
+.concept__ogham.is-visible path { stroke-dashoffset: 0; }
 
-/* Красная линия по краю слайда плавно появляется и гаснет */
-.slide__rim {
-  transition: opacity 0.4s ease;
-}
+/* Каменные рельефы меняются мягко */
+.exchange__stone { transition: opacity 0.5s ease, transform 0.5s ease; transform: scale(0.97); }
+.exchange__stone.is-active { transform: scale(1); }
+.exchange__tab { transition: color 0.2s ease, font-size 0.25s ease; }
+.exchange__snake { transition: opacity 0.6s ease, transform 0.6s ease; }
 
-/* Пункты меню мягко краснеют при наведении */
-.nav__link { transition: color 0.25s ease; }
-
-@keyframes horn-float {
-  from { transform: translateY(var(--float-distance)); }
-  to   { transform: translateY(calc(var(--float-distance) * -1)); }
+/* Стела трескается */
+.stele { transition: background-color 0.35s ease, box-shadow 0.35s ease; }
+.stele__num { transition: fill 0.3s ease; }
+.stele__ogham { transition: stroke 0.3s ease; }
+.stele__rule { transition: color 0.3s ease, text-decoration-color 0.3s ease; }
+.stele__line { transition: background-color 0.3s ease; }
+.stele__label > span { transition: opacity 0.3s ease; }
+.stele__cons { transition: opacity 0.4s ease 0.1s; }
+.stele__crack path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.45s ease-out;
 }
+.stele__crack { transition: opacity 0.2s ease; }
+.stele:hover .stele__crack path,
+.stele:focus-visible .stele__crack path,
+.stele.is-broken .stele__crack path { stroke-dashoffset: 0; }
+
+/* Черты шкал зажигаются по одной */
+.scale__bars span { transition: background-color 0.3s ease; }
+.scale__bars span:nth-child(2) { transition-delay: 0.08s; }
+.scale__bars span:nth-child(3) { transition-delay: 0.16s; }
+.scale__bars span:nth-child(4) { transition-delay: 0.24s; }
+.scale__bars span:nth-child(5) { transition-delay: 0.32s; }
+
+/* Появление шагов и стадий */
+.reveal { transition: opacity 0.8s ease, translate 0.8s cubic-bezier(0.22, 0.8, 0.25, 1); }
+.howto__list .step:nth-child(2) { transition-delay: 0.12s; }
+.howto__list .step:nth-child(3) { transition-delay: 0.24s; }
+
+/* Ответы раскрываются */
+.faq__a { transition: grid-template-rows 0.4s cubic-bezier(0.22, 0.8, 0.25, 1); }
+.faq__a > p { transition: padding-top 0.4s cubic-bezier(0.22, 0.8, 0.25, 1); }
+.faq__question { transition: color 0.2s ease; }
 
 /* Уважаем системную настройку «уменьшить движение» */
 @media (prefers-reduced-motion: reduce) {
-  .horn, .horn__img { animation: none; }
-  .slide { transform: none; }
-  .slide__rim { display: none; }
+  .reveal { opacity: 1; translate: none; }
+  .concept__ogham path,
+  .stele__crack path { stroke-dashoffset: 0; }
 
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

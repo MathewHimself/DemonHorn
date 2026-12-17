@@ -1,38 +1,54 @@
-/* Раскладка и компоненты. Анимации — в animation.css, медиазапросы — в adaptive.css. */
+/* Раскладка и компоненты. Анимации — в animation.css, медиазапросы — в adaptive.css.
+   Макет нарисован на ширину 1920: 1 px макета = --u, всё тянется по ширине окна. */
 
 /* ---------- Токены ---------- */
 :root {
+  --u: calc(100vw / 1920);
+
   --bg: #FFFFFF;
-  --ink: #120909;
-  --black: #000000;
-  --white: #FFFFFF;
-  --char: #151515; /* фон третьего слайда */
-  --red: #DA0000;
+  --ink: #000000;
+  --grey-1: #474747;  /* текст пояснений */
+  --grey-2: #696767;  /* лиды, номера */
+  --grey-3: #8C8C8C;  /* подписи */
+  --grey-4: #A0A0A0;
+  --grey-5: #BDBDBD;  /* пустые черты шкал */
+  --stone: #F3F2F0;   /* камень гейса */
+  --night: #111111;   /* нарушенный гейс */
+  --red: #EB0B0B;
+  --kernunn: #D43232;
 
-  /* Макет 1920×1080: 1 px макета = --u, сцена вписывается в окно целиком */
-  --u: min(100vw / 1920, 100vh / 1080);
-
-  --float-distance: calc(var(--u) * 24); /* амплитуда парения рога */
-  --float-duration: 6s;
-  --sway-angle: 2deg;    /* наклон при покачивании в каждую сторону */
-  --sway-duration: 4.4s;
+  --font-main: "Inter", system-ui, sans-serif;
+  --font-label: "Pragmatica", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-num: "Ruslan Display", serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--black); }
+html { background: var(--bg); }
 
 body {
-  background: var(--black);
+  background: var(--bg);
   color: var(--ink);
-  font-family: "Inter", system-ui, sans-serif;
-  font-weight: 300;
+  font-family: var(--font-main);
+  font-weight: 400;
   line-height: 1.4; /* reset.css ставит 1 — возвращаем читаемый интерлиньяж */
+  overflow-x: clip;
 }
 
-button { font: inherit; color: inherit; cursor: pointer; }
+img, video { display: block; max-width: none; }
 
-/* Скрыто с экрана, но доступно скринридерам */
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: inherit;
+}
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -42,417 +58,790 @@ button { font: inherit; color: inherit; cursor: pointer; }
   white-space: nowrap;
 }
 
-/* ---------- Слайды ----------
-   Каждый слайд — экран, прилипающий к верху окна. Следующий слайд
-   выезжает поверх предыдущего: сначала повёрнутый и чуть увеличенный,
-   к концу въезда — ровный. Прогресс въезда (--enter) и перекрытия
-   (--cover), от 0 до 1, выставляет scripts.js. */
-.slides {
-  position: relative;
-  overflow: clip; /* повёрнутый край не даёт лишней прокрутки; clip, в отличие от hidden, не ломает sticky */
-}
-
-.slide {
-  --enter: 1;
-  --cover: 0;
-  --tilt: -5deg; /* наклон слайда в начале въезда */
-
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  transform-origin: 50% 0%; /* въезд: поворот вокруг середины верхнего края */
-  transform:
-    /* сдвиг вниз прячет поднятый угол, пока слайд ещё не начал въезжать */
-    translateY(calc(12vh * (1 - var(--enter))))
-    rotate(calc(var(--tilt) * (1 - var(--enter))))
-    scale(calc(1 + 0.2 * (1 - var(--enter))))
-    scale(calc(1 - 0.08 * var(--cover)));
-  will-change: transform;
-}
-
-/* Перекрытый слайд уходит в тень */
-.slide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--black);
-  opacity: calc(var(--cover) * 0.7);
-  pointer-events: none;
-}
-
-.slide--hero  { background: var(--bg); transform-origin: 50% 50%; } /* уходит вглубь от центра */
-.slide--steps { background: transparent; }
-
-/* Наезжающий слайд: панель и красная линия по его диагональному
-   верхнему краю. Линия видна только пока идёт прокрутка
-   (класс .is-scrolling ставит scripts.js) и пока слайд не встал на место. */
-.slide__panel {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: var(--black);
-}
-
-.slide__rim {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  height: max(4px, var(--u) * 10);
-  background: var(--red);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.slides.is-scrolling .slide__rim {
-  opacity: clamp(0, (1 - var(--enter)) * 20, 1);
-}
-
-/* ---------- Сцена ---------- */
-.stage {
-  position: relative;
-  width: calc(var(--u) * 1920);
-  height: calc(var(--u) * 1080);
-}
-
-/* ---------- Навигация ---------- */
-.nav__link {
-  position: absolute;
-  top: calc(var(--u) * 88);
-  translate: -50% 0;
-  font-size: calc(var(--u) * 30);
-  line-height: 0.862;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--black);
-  text-decoration: none;
-  z-index: 1;
-}
-
-.nav__link--main     { left: calc(50% - var(--u) * 802); }
-.nav__link--chapters { left: calc(50% - var(--u) * 652); }
-
-.nav__link:hover,
-.nav__link:focus-visible { color: var(--red); }
-
-.nav__link:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: calc(var(--u) * 8);
-}
-
-/* ---------- Рог ---------- */
-.horn {
-  position: absolute;
-  left: calc(var(--u) * 182);
-  top: calc(var(--u) * -42);
-  width: calc(var(--u) * 1556.1);
-  height: calc(var(--u) * 1235);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.horn__img {
-  display: block;
-  flex: none;
-  width: calc(var(--u) * 1448);
-  height: calc(var(--u) * 1086);
-  object-fit: cover;
-  rotate: 6.16deg;
-  transform-origin: 50% 50%;
-}
-
-/* ---------- Заголовок ---------- */
-.title { position: static; }
-
-.title__rog {
-  position: absolute;
-  left: calc(50% - var(--u) * 4);
-  top: calc(var(--u) * 313);
-  width: calc(var(--u) * 740);
-  translate: -50% 0;
-  font-family: "Respira", serif;
-  font-weight: 900;
-  font-size: calc(var(--u) * 358);
-  line-height: 0.862;
-  text-align: center;
-  color: var(--ink);
-}
-
-.title__demona {
-  position: absolute;
-  left: calc(50% + var(--u) * 489);
-  top: calc(var(--u) * 600);
-  translate: -50% 0;
-  font-size: calc(var(--u) * 56.29);
-  line-height: 0.862;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-/* ---------- Подпись ---------- */
-.tagline {
-  position: absolute;
-  left: calc(50% + var(--u) * 10);
-  top: calc(var(--u) * 923);
-  translate: -50% 0;
-  font-size: calc(var(--u) * 30);
-  line-height: 0.862;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--black);
-}
-
-/* ---------- Слайд 2. Инструкция ---------- */
-.steps__title {
-  position: absolute;
-  left: calc(50% + var(--u) * 0.5);
-  top: calc(var(--u) * 164);
-  translate: -50% 0;
-  font-size: calc(var(--u) * 30);
-  line-height: 0.862;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--white);
-}
-
-.step {
-  --x: 0;
-  position: absolute;
-  left: calc(50% + var(--u) * var(--x));
-  top: calc(var(--u) * 281);
-  width: calc(var(--u) * 523);
-  translate: -50% 0;
-  text-align: center;
-  color: var(--white);
-}
-
-.step--1 { --x: -588.5; }
-.step--2 { --x: -0.5; }
-.step--3 { --x: 587.5; }
-
-.step__img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-
-.step__text {
+/* Огам-разделитель (Group 8 в макете) */
+.hero__ogham,
+.path__ogham {
   position: absolute;
   left: 50%;
-  top: calc(var(--u) * 544); /* 825 − 281 */
   translate: -50% 0;
-  font-size: calc(var(--u) * 30);
-  line-height: 0.862;
-  text-transform: uppercase;
-  white-space: nowrap;
+  width: calc(var(--u) * 296.67);
+  height: auto;
 }
 
-.step--3 .step__text {
-  top: calc(var(--u) * 546);
-  width: calc(var(--u) * 382);
-  line-height: 1.05;
-  white-space: normal;
-}
-
-/* ---------- Слайд 3. Гнев проявляется ---------- */
-.slides__tail { height: 100vh; height: 100dvh; }
-
-.rage {
-  /* фото заполняет экран целиком (cover), в отличие от остальных сцен */
-  --cu: max(100vw / 1920, 100vh / 1080);
-  background: var(--char);
+/* ---------- 1. Первый экран ---------- */
+.hero {
+  position: relative;
+  height: calc(var(--u) * 1080);
   overflow: hidden;
-  cursor: none;
-  touch-action: pan-y;
 }
 
-.rage__fallback {
+.hero__ogham { top: calc(var(--u) * 125.7); }
+
+.hero__ornament {
+  position: absolute;
+  left: calc(var(--u) * 200);
+  top: calc(var(--u) * 163);
+  width: calc(var(--u) * 1476.28);
+  height: calc(var(--u) * 693.67);
+  pointer-events: none;
+}
+
+/* Орнамент в макете лежит повёрнутым и отражённым */
+.hero__ornament img {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: calc(var(--cu) * 1920);
-  height: calc(var(--cu) * 1080);
-  translate: -50% -50%;
+  width: calc(var(--u) * 472.98);
+  height: calc(var(--u) * 1418.93);
+  transform: translate(-50%, -50%) rotate(-80.8deg) scaleY(-1);
 }
 
-.rage__img {
+.hero__touch,
+.hero__motto,
+.concept__motto {
   position: absolute;
-  top: calc(var(--cu) * -61);
-  height: calc(var(--cu) * 1202);
-  max-width: none;
-  object-fit: cover;
+  translate: -50% 0;
+  font-family: var(--font-label);
+  font-size: calc(var(--u) * 22);
+  line-height: 0.862;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.rage__img--grey {
-  left: calc(var(--cu) * -30);
-  width: calc(var(--cu) * 2000.5);
+.hero__touch {
+  left: calc(50% + var(--u) * 19);
+  top: calc(var(--u) * 267);
+  z-index: 2;
 }
 
-.rage__img--red {
-  left: calc(var(--cu) * -192);
-  width: calc(var(--cu) * 2215);
-  opacity: var(--reveal, 0);
-}
+.hero__touch.is-angry { color: var(--red); }
 
-.rage__canvas {
+.hero__horn {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: none;
-}
-
-/* Когда WebGL работает — рисует canvas, картинки остаются только источником */
-.rage.is-gl .rage__canvas { display: block; }
-.rage.is-gl .rage__fallback { visibility: hidden; }
-
-/* ---------- Слайд 4. Отзывы ---------- */
-.reviews {
-  --tile: 334px; /* размер окна, уточняет scripts.js */
-  background: var(--char);
-  overflow: hidden;
+  left: calc(var(--u) * 253);
+  top: calc(var(--u) * 17);
+  width: calc(var(--u) * 1414.31);
+  height: calc(var(--u) * 757.13);
+  display: grid;
+  place-items: center;
+  z-index: 1;
   cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y; /* на телефоне вертикальный свайп листает страницу */
+  -webkit-tap-highlight-color: transparent;
 }
 
-.reviews.is-dragging { cursor: grabbing; }
+/* Кликабелен сам рог, а не прозрачный прямоугольник вокруг */
+.hero__horn { pointer-events: none; }
 
-.reviews__field {
+.hero__horn img {
+  width: calc(var(--u) * 1360.78);
+  height: calc(var(--u) * 631.52);
+  rotate: -5.42deg;
+  pointer-events: auto;
+}
+
+.hero__title {
+  position: absolute;
+  left: calc(50% + var(--u) * 0.5);
+  top: calc(var(--u) * 775);
+  translate: -50% 0;
+  width: calc(var(--u) * 724);
+}
+
+.hero__title img { width: 100%; height: auto; }
+
+.hero__motto {
+  left: calc(50% + var(--u) * 0.5);
+  top: calc(var(--u) * 959);
+}
+
+/* ---------- 2. Концепция: огам FERG ---------- */
+.concept {
+  position: relative;
+  height: calc(var(--u) * 1080);
+}
+
+.concept__ogham {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: calc(var(--u) * 890);
+  height: calc(var(--u) * 80);
+  overflow: visible;
+  fill: none;
+  stroke: #B3B3B3;
+  stroke-width: 5.89;
+  stroke-linecap: square;
+}
+
+.concept__motto {
+  left: calc(50% - var(--u) * 25.5);
+  top: calc(var(--u) * 644);
+}
+
+/* ---------- 3. Как пользоваться ---------- */
+.howto {
+  position: relative;
+  height: calc(var(--u) * 1266);
+}
+
+.howto__title {
+  position: absolute;
+  left: calc(var(--u) * 621);
+  top: calc(var(--u) * 274);
+  width: calc(var(--u) * 600);
+}
+
+.howto__title img { width: 100%; height: auto; }
+
+.howto__list {
+  position: absolute;
+  left: calc(var(--u) * 461);
+  top: calc(var(--u) * 377.36);
+  width: calc(var(--u) * 920);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 48);
+  padding: calc(var(--u) * 32) 0;
+}
+
+.step__mark {
+  flex: none;
+  width: calc(var(--u) * 160);
+  height: calc(var(--u) * 160);
+  mix-blend-mode: multiply;
+}
+
+.step__text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+}
+
+.step__name {
+  font-size: calc(var(--u) * 22);
+  line-height: calc(28 / 22);
+  text-transform: uppercase;
+}
+
+.step__note {
+  font-size: calc(var(--u) * 18);
+  line-height: calc(26 / 18);
+  color: var(--grey-1);
+}
+
+/* ---------- 4. Обмен гнева ---------- */
+.exchange {
+  position: relative;
+  height: calc(var(--u) * 1080);
+}
+
+.exchange__q {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 78);
+  translate: -50% 0;
+  font-size: calc(var(--u) * 45);
+  line-height: 1.21;
+  white-space: nowrap;
+}
+
+.exchange__art {
   position: absolute;
   inset: 0;
+  pointer-events: none;
 }
 
-/* Окно: квадрат с вырезанными углами, форма из макета */
-.tile {
+.exchange__stone {
+  position: absolute;
+  left: calc(var(--u) * 612);
+  top: calc(var(--u) * 181);
+  width: calc(var(--u) * 695);
+  height: calc(var(--u) * 695);
+  object-fit: contain;
+  opacity: 0;
+}
+
+.exchange__stone.is-active { opacity: 1; }
+
+/* Змея сплетается поверх камня; после выбора направления уходит и открывает рельеф */
+.exchange__art.is-revealed .exchange__snake { opacity: 0; transform: scale(1.04); }
+
+.exchange__snake {
+  position: absolute;
+  left: calc(var(--u) * 639);
+  top: calc(var(--u) * 166);
+  width: calc(var(--u) * 747);
+  height: calc(var(--u) * 747);
+}
+
+.exchange__tabs {
+  position: absolute;
+  left: calc(50% + var(--u) * 0.44);
+  top: calc(var(--u) * 983.5);
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 45.97);
+  white-space: nowrap;
+}
+
+.exchange__tab {
+  font-size: calc(var(--u) * 43.05);
+  line-height: 1.21;
+  color: var(--grey-1);
+}
+
+.exchange__tab:hover { color: var(--ink); }
+
+.exchange__tab[aria-selected="true"] {
+  font-weight: 600;
+  font-size: calc(var(--u) * 50.35);
+  color: var(--ink);
+}
+
+/* ---------- 5. Гейсы ---------- */
+.geis {
+  position: relative;
+  height: calc(var(--u) * 1439);
+}
+
+.geis__ornament {
+  position: absolute;
+  width: calc(var(--u) * 699);
+  height: calc(var(--u) * 149);
+}
+
+.geis__ornament--top { left: calc(var(--u) * 622); top: calc(var(--u) * 1); }
+.geis__ornament--bottom { left: calc(var(--u) * 611); top: calc(var(--u) * 1230); }
+
+.geis__title,
+.geis__lead,
+.geis__hint {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+}
+
+.geis__title {
+  top: calc(var(--u) * 196);
+  font-weight: 300;
+  font-size: calc(var(--u) * 30);
+  line-height: 1.21;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.geis__lead {
+  top: calc(var(--u) * 250);
+  width: calc(var(--u) * 900);
+  font-weight: 300;
+  font-size: calc(var(--u) * 22);
+  line-height: calc(30 / 22);
+  color: var(--grey-2);
+}
+
+.geis__hint {
+  top: calc(var(--u) * 332);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.21;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--red);
+}
+
+.geis__list {
+  position: absolute;
+  left: calc(var(--u) * 105);
+  top: calc(var(--u) * 400);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--u) * 30);
+}
+
+/* Стела: камень с аркой, номер, огам, запрет; при «нарушении» темнеет и трескается */
+.stele {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 20);
+  width: calc(var(--u) * 260);
+  height: calc(var(--u) * 760);
+  padding: calc(var(--u) * 56) calc(var(--u) * 24) calc(var(--u) * 34);
+  overflow: hidden;
+  border-radius: calc(var(--u) * 130) calc(var(--u) * 130) calc(var(--u) * 4) calc(var(--u) * 4);
+  background: var(--stone);
+  color: var(--ink);
+  text-align: center;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stele__num {
+  flex: none;
+  width: calc(var(--u) * 212);
+  height: calc(var(--u) * 64);
+  fill: var(--grey-2);
+}
+
+.stele__ogham {
+  flex: none;
+  width: calc(var(--u) * 44);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+
+.stele__ogham--1 { height: calc(var(--u) * 154); }
+.stele__ogham--2 { height: calc(var(--u) * 126); }
+.stele__ogham--3 { height: calc(var(--u) * 133); }
+.stele__ogham--4 { height: calc(var(--u) * 110); }
+.stele__ogham--5 { height: calc(var(--u) * 119); }
+.stele__ogham--6 { height: calc(var(--u) * 103); }
+
+.stele__rule {
+  width: calc(var(--u) * 212);
+  font-size: calc(var(--u) * 20);
+  line-height: calc(26 / 20);
+  text-transform: uppercase;
+  text-decoration: line-through;
+  text-decoration-color: transparent;
+}
+
+.stele__spacer { flex: 1 0 0; min-height: 1px; }
+
+.stele__line {
+  flex: none;
+  width: calc(var(--u) * 40);
+  height: 1px;
+  background: var(--grey-3);
+}
+
+.stele__label {
+  position: relative;
+  display: grid;
+  width: calc(var(--u) * 212);
+  font-size: calc(var(--u) * 13);
+  line-height: 1.21;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+}
+
+.stele__label > span { grid-area: 1 / 1; }
+.stele__label-broken { opacity: 0; color: var(--red); }
+
+.stele__cons {
+  width: calc(var(--u) * 212);
+  height: calc(var(--u) * 148);
+  font-weight: 300;
+  font-size: calc(var(--u) * 18);
+  line-height: calc(24 / 18);
+  color: var(--bg);
+  opacity: 0;
+}
+
+.stele__crack {
   position: absolute;
   left: 0;
   top: 0;
-  width: var(--tile);
-  height: var(--tile);
-  -webkit-mask: url("../images/tile-mask.svg") center / 100% 100% no-repeat;
-  mask: url("../images/tile-mask.svg") center / 100% 100% no-repeat;
-  will-change: transform;
-}
-
-.tile--face { background: var(--char); }
-
-.tile--face img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: calc(var(--u) * 260);
+  height: calc(var(--u) * 230);
+  fill: none;
+  stroke: var(--red);
   pointer-events: none;
-  -webkit-user-drag: none;
+  opacity: 0;
 }
 
-.tile--text {
-  /* внутренний квадрат без вырезов: 50.6 / 334 ≈ 15% от окна
-     (не в %: проценты padding считаются от ширины поля) */
-  padding: calc(var(--tile) * 0.155);
-  background: var(--white);
-  color: var(--char);
-  display: flex;
+.stele__crack-main { stroke-width: 2.5; }
+.stele__crack-branch { stroke-width: 1.5; }
+
+/* Нарушенный гейс: наведение, фокус или нажатие (на телефоне) */
+.stele:hover,
+.stele:focus-visible,
+.stele.is-broken {
+  background: var(--night);
+  box-shadow: 0 0 calc(var(--u) * 60) rgba(235, 11, 11, 0.35);
+  outline: none;
 }
 
-.review {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: calc(var(--tile) * 0.04);
-  width: 100%;
+.stele:hover .stele__num,
+.stele:focus-visible .stele__num,
+.stele.is-broken .stele__num { fill: var(--red); }
+
+.stele:hover .stele__ogham,
+.stele:focus-visible .stele__ogham,
+.stele.is-broken .stele__ogham { stroke: var(--red); }
+
+.stele:hover .stele__rule,
+.stele:focus-visible .stele__rule,
+.stele.is-broken .stele__rule {
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration-color: currentColor;
 }
 
-.review__text {
-  font-size: max(13px, var(--tile) * 0.056);
-  line-height: 1.22;
+.stele:hover .stele__line,
+.stele:focus-visible .stele__line,
+.stele.is-broken .stele__line { background: var(--red); }
+
+.stele:hover .stele__label-calm,
+.stele:focus-visible .stele__label-calm,
+.stele.is-broken .stele__label-calm { opacity: 0; }
+
+.stele:hover .stele__label-broken,
+.stele:focus-visible .stele__label-broken,
+.stele.is-broken .stele__label-broken,
+.stele:hover .stele__cons,
+.stele:focus-visible .stele__cons,
+.stele.is-broken .stele__cons,
+.stele:hover .stele__crack,
+.stele:focus-visible .stele__crack,
+.stele.is-broken .stele__crack { opacity: 1; }
+
+/* ---------- 6. Эволюция рога: экран держится, пока прокрутка растит резьбу ---------- */
+.evo {
+  position: relative;
+  height: calc(var(--u) * 1045 + 160vh);
 }
 
-.review__text::before { content: "«"; }
-.review__text::after  { content: "»"; }
-
-.review__meta {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--tile) * 0.008);
-  font-size: max(11px, var(--tile) * 0.042);
-  line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.review__name { font-weight: 300; }
-.review__count { color: var(--red); }
-
-/* Девиз — как в макете: крупно, капсом */
-.review--motto {
-  align-self: center;
-  font-size: calc(var(--tile) * 0.09);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-/* ---------- Слайд 5. Рогатый бог ---------- */
-.relief {
-  background: var(--black);
+.evo__stage {
+  position: sticky;
+  top: max(0px, (100vh - var(--u) * 1045) / 2);
+  height: calc(var(--u) * 1045);
   overflow: hidden;
-  cursor: crosshair;
 }
 
-.relief__img,
-.relief__canvas {
+.evo__title,
+.evo__sub,
+.evo__pct {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  font-family: var(--font-label);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.evo__title {
+  top: calc(var(--u) * 70);
+  font-size: calc(var(--u) * 60);
+  line-height: 1.07;
+  z-index: 1;
+}
+
+.evo__sub {
+  top: calc(var(--u) * 160);
+  font-size: calc(var(--u) * 22);
+  line-height: 1.07;
+  color: var(--grey-2);
+  z-index: 1;
+}
+
+.evo__horn {
+  position: absolute;
+  left: calc(var(--u) * 245);
+  top: calc(var(--u) * 47);
+  width: calc(var(--u) * 1430.3);
+  height: calc(var(--u) * 813.14);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* Видео на белом фоне: multiply убирает белое, остаётся только рог */
+.evo__video {
+  width: calc(var(--u) * 1355.39);
+  height: calc(var(--u) * 629.02);
+  rotate: -8.07deg;
+  mix-blend-mode: multiply;
+}
+
+.evo__leaves {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 858);
+  translate: -50% 0;
+  width: calc(var(--u) * 696);
+  height: calc(var(--u) * 79);
+}
+
+.evo__leaves img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.relief__img {
-  object-fit: cover;
-  filter: brightness(0.55);
+.evo__leaves-full { clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+
+.evo__pct {
+  top: calc(var(--u) * 961);
+  font-size: calc(var(--u) * 30);
+  line-height: 0.862;
+  color: var(--grey-4);
+  font-variant-numeric: tabular-nums;
 }
 
-.relief__canvas { display: none; }
+/* ---------- 7. Как рог меняет жизнь ---------- */
+.path {
+  position: relative;
+  height: calc(var(--u) * 2420);
+}
 
-/* Когда WebGL работает — рисует canvas, картинка остаётся только источником */
-.relief.is-gl .relief__canvas { display: block; }
-.relief.is-gl .relief__img { visibility: hidden; }
+.path__ogham { top: calc(var(--u) * 108.7); }
 
-.relief__caption {
+.path__title,
+.path__sub {
   position: absolute;
-  left: max(16px, var(--u) * 80);
-  bottom: max(16px, var(--u) * 72);
-  display: flex;
-  flex-direction: column;
-  gap: max(6px, var(--u) * 12);
-  color: var(--white);
+  left: 50%;
+  translate: -50% 0;
+  font-weight: 300;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.path__title {
+  top: calc(var(--u) * 168);
+  font-size: calc(var(--u) * 30);
+  line-height: 1.21;
+  text-transform: uppercase;
+}
+
+.path__sub {
+  top: calc(var(--u) * 222);
+  font-size: calc(var(--u) * 22);
+  line-height: 1.21;
+  color: var(--grey-2);
+}
+
+.path__serpent {
+  position: absolute;
+  left: calc(var(--u) * 684);
+  top: calc(var(--u) * 519);
+  width: calc(var(--u) * 552);
+  height: calc(var(--u) * 1656);
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 
-.relief__title {
-  font-size: max(16px, var(--u) * 30);
-  line-height: 0.862;
+.stage {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 14);
+  width: calc(var(--u) * 520);
+}
+
+.stage--1 { left: calc(var(--u) * 1280); top: calc(var(--u) * 568); }
+.stage--2 { left: calc(var(--u) * 120); top: calc(var(--u) * 1168); align-items: flex-end; text-align: right; }
+.stage--3 { left: calc(var(--u) * 1280); top: calc(var(--u) * 1778); }
+
+/* Римская цифра StroganovC в кривых: глиф 42 px в строке 64 px */
+.stage__num {
+  height: calc(var(--u) * 42);
+  width: auto;
+  margin: calc(var(--u) * 11) 0;
+}
+
+.stage__when {
+  font-size: calc(var(--u) * 18);
+  line-height: 1.21;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+}
+
+.stage__title {
+  font-size: calc(var(--u) * 30);
+  line-height: calc(36 / 30);
   text-transform: uppercase;
 }
 
-.relief__note,
-.relief__hint {
-  font-size: max(12px, var(--u) * 18);
-  line-height: 1.2;
-  text-transform: uppercase;
+.stage__text {
+  font-weight: 300;
+  font-size: calc(var(--u) * 24);
+  line-height: calc(32 / 24);
+}
+
+.stage__scales {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: calc(var(--u) * 10);
+  padding-top: calc(var(--u) * 14);
+}
+
+.stage--2 .stage__scales { align-items: flex-end; }
+
+.scale {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 20);
+}
+
+.scale__name {
+  width: calc(var(--u) * 210);
+  font-size: calc(var(--u) * 18);
+  line-height: 1.21;
   letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--grey-1);
 }
 
-.relief__note { opacity: 0.7; }
-.relief__hint { color: var(--red); }
+.scale__bars {
+  display: flex;
+  gap: calc(var(--u) * 9);
+}
+
+.scale__bars span {
+  width: max(1px, var(--u) * 3);
+  height: calc(var(--u) * 26);
+  background: var(--grey-5);
+}
+
+.scale__bars span.is-on { background: var(--red); }
+.scale__bars[data-tone="ink"] span.is-on { background: var(--ink); }
+
+.stage__note {
+  font-weight: 300;
+  font-size: calc(var(--u) * 20);
+  line-height: calc(28 / 20);
+  color: var(--grey-2);
+}
+
+/* ---------- 8. Вопросы и ответы ---------- */
+.faq {
+  min-height: calc(var(--u) * 1215);
+  padding: calc(var(--u) * 175) 0 calc(var(--u) * 180) calc(var(--u) * 500);
+}
+
+.faq__label {
+  font-size: calc(var(--u) * 22);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.faq__title {
+  width: calc(var(--u) * 595.8);
+  margin-top: calc(var(--u) * 32);
+}
+
+.faq__title img { width: 100%; height: auto; }
+
+.faq__list {
+  width: calc(var(--u) * 920);
+  margin-top: calc(var(--u) * 72);
+}
+
+.faq__item { padding: calc(var(--u) * 28) 0; }
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 24);
+  width: 100%;
+}
+
+.faq__num {
+  flex: none;
+  width: calc(var(--u) * 64);
+  font-family: var(--font-num);
+  font-size: calc(var(--u) * 30);
+  line-height: 1;
+  color: var(--grey-2);
+}
+
+.faq__question {
+  flex: 1 0 0;
+  min-width: 0;
+  font-size: calc(var(--u) * 22);
+  line-height: calc(28 / 22);
+  text-transform: uppercase;
+}
+
+.faq__q:hover .faq__question { color: var(--red); }
+
+.faq__sign {
+  flex: none;
+  width: calc(var(--u) * 32);
+  font-size: calc(var(--u) * 22);
+  line-height: calc(28 / 22);
+  text-align: right;
+}
+
+.faq__sign::before { content: "+"; }
+.faq__item.is-open .faq__sign::before { content: "−"; }
+
+/* Ответ раскрывается через grid-строку 0fr → 1fr */
+.faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.faq__a > p {
+  overflow: hidden;
+  min-height: 0;
+  width: calc(var(--u) * 728);
+  padding-left: calc(var(--u) * 88);
+  font-size: calc(var(--u) * 18);
+  line-height: calc(26 / 18);
+  color: var(--grey-1);
+}
+
+.faq__item.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__item.is-open .faq__a > p { padding-top: calc(var(--u) * 18); }
+
+/* ---------- Футер ---------- */
+.footer {
+  position: relative;
+  height: calc(var(--u) * 660);
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.footer__row {
+  position: absolute;
+  left: calc(var(--u) * 295);
+  right: calc(var(--u) * 291);
+  top: calc(var(--u) * 106);
+  display: flex;
+  justify-content: space-between;
+  font-weight: 300;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.21;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--grey-3);
+  z-index: 1;
+}
+
+.footer__ornament {
+  position: absolute;
+  left: calc(var(--u) * 228);
+  top: calc(var(--u) * 118);
+  width: calc(var(--u) * 1464);
+  height: calc(var(--u) * 488);
+}
+
+.footer__ornament img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 488);
+  height: calc(var(--u) * 1464);
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+/* ---------- Появление при прокрутке ---------- */
+.reveal { opacity: 0; translate: 0 calc(var(--u) * 40); }
+.reveal.is-visible { opacity: 1; translate: 0 0; }

@@ -3,174 +3,304 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Рог Демона</title>
+  <title>Кернунн — рог гнева</title>
+  <meta name="description" content="Кернунн — сломанный рог, который забирает гнев и возвращает его силой для дела. Пейте вино гнева своего.">
   <link rel="stylesheet" href="Stylesheets/style.css">
 </head>
 <body>
 
-  <main class="slides">
+  <main>
 
-    <!-- Слайд 1. Главный экран -->
-    <section class="slide slide--hero" id="main" aria-label="Rog Demona">
-      <div class="stage">
-        <nav class="nav" aria-label="Разделы">
-          <a class="nav__link nav__link--main" href="#main">Главная</a>
-          <a class="nav__link nav__link--chapters" href="#chapters">Главы</a>
-        </nav>
+    <!-- 1. Первый экран: рог на орнаменте, касание забирает гнев -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__ogham" src="images/ogham.svg" alt="">
+      <div class="hero__ornament" aria-hidden="true"><img src="images/hero-ornament.webp" alt=""></div>
+      <p class="hero__touch" aria-live="polite">коснитесь</p>
+      <button class="hero__horn" type="button" aria-label="Коснуться рога">
+        <img src="images/hero-horn.webp" alt="Каменный рог с резным листом на кельтском орнаменте">
+      </button>
+      <h1 class="hero__title" id="hero-title"><img src="images/kernunn.svg" alt="Кернунн"></h1>
+      <p class="hero__motto">пейте вино гнева своего</p>
+    </section>
 
-        <div class="horn" aria-hidden="true">
-          <img class="horn__img" src="images/horn-engraving.png" alt="">
-        </div>
+    <!-- 2. Концепция: огам FERG — «гнев» -->
+    <section class="concept" aria-label="Огам: гнев">
+      <svg class="concept__ogham" viewBox="0 0 890.02 80.0204" aria-hidden="true"><path d="M24.2089 40.0102H865.812"/><path d="M24.2087 40.0102L4.01022 4.01022"/><path d="M24.2087 40.0102L4.01022 76.0102"/><path d="M865.811 40.0102L886.01 4.01022"/><path d="M865.811 40.0102L886.01 76.0102"/><path d="M159.21 40.0102V76.0102"/><path d="M170.151 40.0102V76.0102"/><path d="M181.092 40.0102V76.0102"/><path d="M316.11 4.01022V76.0102"/><path d="M327.051 4.01022V76.0102"/><path d="M337.992 4.01022V76.0102"/><path d="M348.933 4.01022V76.0102"/><path d="M483.91 76.0102L512.525 4.01022"/><path d="M494.851 76.0102L523.466 4.01022"/><path d="M505.792 76.0102L534.407 4.01022"/><path d="M516.733 76.0102L545.347 4.01022"/><path d="M527.674 76.0102L556.288 4.01022"/><path d="M691.31 76.0102L719.925 4.01022"/><path d="M702.251 76.0102L730.866 4.01022"/></svg>
+      <p class="concept__motto">пейте вино гнева своего</p>
+    </section>
 
-        <h1 class="title">
-          <span class="title__rog">Rog</span>
-          <span class="title__demona">Demona</span>
-        </h1>
+    <!-- 3. Как пользоваться -->
+    <section class="howto" aria-labelledby="howto-title">
+      <h2 class="howto__title" id="howto-title"><img src="images/title-howto.svg" alt="Как пользоваться"></h2>
+      <ol class="howto__list">
+        <li class="step reveal">
+          <img class="step__mark" src="images/step-1.webp" alt="">
+          <div class="step__text">
+            <h3 class="step__name">Коснитесь рога в гневе</h3>
+            <p class="step__note">Злость уйдёт в рог сразу. Внутри станет тихо, а рог начнёт светиться.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <img class="step__mark" src="images/step-2.webp" alt="">
+          <div class="step__text">
+            <h3 class="step__name">Приложите рог ко лбу и думайте о деле</h3>
+            <p class="step__note">Учёба, спорт, работа. Заряд пойдёт туда, куда смотрит мысль. Только не на обидчика.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <img class="step__mark" src="images/step-3.webp" alt="">
+          <div class="step__text">
+            <h3 class="step__name">Тратьте заряд вовремя</h3>
+            <p class="step__note">Не копите его. Переполненный рог вернёт гнев сам: весь сразу и в самый неподходящий момент.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-        <p class="tagline">Злость не на людей, а на результат</p>
+    <!-- 4. Обмен гнева: куда направить заряд -->
+    <section class="exchange" aria-labelledby="exchange-title">
+      <h2 class="exchange__q" id="exchange-title">куда можно перенаправить гнев?</h2>
+      <div class="exchange__art">
+        <img class="exchange__stone is-active" id="stone-study" src="images/stone-study.webp" alt="Каменный рельеф: раскрытая книга">
+        <img class="exchange__stone" id="stone-sport" src="images/stone-sport.webp" alt="Каменный рельеф: спорт" loading="lazy">
+        <img class="exchange__stone" id="stone-work" src="images/stone-work.webp" alt="Каменный рельеф: работа" loading="lazy">
+        <img class="exchange__stone" id="stone-achievement" src="images/stone-achievement.webp" alt="Каменный рельеф: достижение" loading="lazy">
+        <img class="exchange__stone" id="stone-passion" src="images/stone-passion.webp" alt="Каменный рельеф: страсть" loading="lazy">
+        <img class="exchange__snake" src="images/snake.webp" alt="" loading="lazy">
+      </div>
+      <div class="exchange__tabs" role="tablist" aria-label="Куда направить гнев">
+        <button class="exchange__tab" type="button" role="tab" aria-selected="true" aria-controls="stone-study">учёба</button>
+        <button class="exchange__tab" type="button" role="tab" aria-selected="false" aria-controls="stone-sport" tabindex="-1">спорт</button>
+        <button class="exchange__tab" type="button" role="tab" aria-selected="false" aria-controls="stone-work" tabindex="-1">работа</button>
+        <button class="exchange__tab" type="button" role="tab" aria-selected="false" aria-controls="stone-achievement" tabindex="-1">достижение</button>
+        <button class="exchange__tab" type="button" role="tab" aria-selected="false" aria-controls="stone-passion" tabindex="-1">страсть</button>
       </div>
     </section>
 
-    <!-- Слайд 2. Инструкция — наезжает на главный экран при прокрутке -->
-    <section class="slide slide--steps" id="chapters" aria-labelledby="steps-title">
-      <div class="slide__rim" aria-hidden="true"></div>
-      <div class="slide__panel">
-      <div class="stage">
-        <h2 class="steps__title" id="steps-title">Инструкция по применению</h2>
+    <!-- 5. Гейсы: наведите на камень, чтобы нарушить запрет -->
+    <section class="geis" aria-labelledby="geis-title">
+      <img class="geis__ornament geis__ornament--top" src="images/geis-ornament.webp" alt="">
+      <h2 class="geis__title" id="geis-title">гейсы рога</h2>
+      <p class="geis__lead">Гейс — древний запрет. Кухулин нарушил свой и&nbsp;пал в&nbsp;тот же день.<br>У рога их шесть.</p>
+      <p class="geis__hint">наведите на камень, чтобы нарушить гейс</p>
+      <ul class="geis__list">
+          <li class="geis__item">
+            <button class="stele" type="button" aria-pressed="false" aria-label="Гейс I: Не касайся рога без гнева. Нарушить">
+              <svg class="stele__num" viewBox="0 0 212 64" aria-hidden="true"><path d="M113.252 12.4V51.6H98.748V48.016H99.364C104.124 47.848 105.132 47.848 105.132 43.144V20.856C105.132 16.208 104.012 16.152 99.308 15.984H98.86V12.4H113.252Z"/></svg>
+              <svg class="stele__ogham stele__ogham--1" viewBox="0 0 44 154" aria-hidden="true"><path d="M22 154V0M14 154L22 146L30 154M8 141L36 131M8 134L36 124M22 113H40M22 106H40M22 99H40M22 92H40M22 85H40M16 69H28M16 62H28M16 55H28M16 48H28M22 32H40M22 25H40M22 18H40"/></svg>
+              <span class="stele__rule">Не касайся рога без гнева</span>
+              <span class="stele__spacer"></span>
+              <span class="stele__line"></span>
+              <span class="stele__label"><span class="stele__label-calm">что будет, если нарушить?</span><span class="stele__label-broken">гейс нарушен</span></span>
+              <span class="stele__cons">Рог останется пуст. Грусть, страх и обида будут с тобой, как были.</span>
+              <svg class="stele__crack" viewBox="0 0 260 230" aria-hidden="true"><path class="stele__crack-main" d="M138 0L124 34L146 62L118 104L150 140L126 182L140 230"/><path class="stele__crack-branch" d="M118 104L92 120M150 140L178 150"/></svg>
+            </button>
+          </li>
+          <li class="geis__item">
+            <button class="stele" type="button" aria-pressed="false" aria-label="Гейс II: Отдавая заряд, не думай об обидчике. Нарушить">
+              <svg class="stele__num" viewBox="0 0 212 64" aria-hidden="true"><path d="M101.057 12.4V51.6H86.5527V48.016H87.1687C91.9287 47.848 92.9367 47.848 92.9367 43.144V20.856C92.9367 16.208 91.8167 16.152 87.1127 15.984H86.6647V12.4H101.057Z"/><path d="M125.447 12.4V51.6H110.943V48.016H111.559C116.319 47.848 117.327 47.848 117.327 43.144V20.856C117.327 16.208 116.207 16.152 111.503 15.984H111.055V12.4H125.447Z"/></svg>
+              <svg class="stele__ogham stele__ogham--2" viewBox="0 0 44 126" aria-hidden="true"><path d="M22 126V0M14 126L22 118L30 126M4 108H22M4 101H22M16 85H28M16 78H28M16 71H28M16 64H28M22 48H40M22 41H40M16 25H28M16 18H28"/></svg>
+              <span class="stele__rule">Отдавая заряд, не думай об обидчике</span>
+              <span class="stele__spacer"></span>
+              <span class="stele__line"></span>
+              <span class="stele__label"><span class="stele__label-calm">что будет, если нарушить?</span><span class="stele__label-broken">гейс нарушен</span></span>
+              <span class="stele__cons">Заряд вернётся злостью — и адресной.</span>
+              <svg class="stele__crack" viewBox="0 0 260 230" aria-hidden="true"><path class="stele__crack-main" d="M138 0L124 34L146 62L118 104L150 140L126 182L140 230"/><path class="stele__crack-branch" d="M118 104L92 120M150 140L178 150"/></svg>
+            </button>
+          </li>
+          <li class="geis__item">
+            <button class="stele" type="button" aria-pressed="false" aria-label="Гейс III: Не бери дело не по заряду. Нарушить">
+              <svg class="stele__num" viewBox="0 0 212 64" aria-hidden="true"><path d="M88.8614 12.4V51.6H74.3574V48.016H74.9734C79.7334 47.848 80.7414 47.848 80.7414 43.144V20.856C80.7414 16.208 79.6214 16.152 74.9174 15.984H74.4694V12.4H88.8614Z"/><path d="M113.252 12.4V51.6H98.748V48.016H99.364C104.124 47.848 105.132 47.848 105.132 43.144V20.856C105.132 16.208 104.012 16.152 99.308 15.984H98.86V12.4H113.252Z"/><path d="M137.643 12.4V51.6H123.139V48.016H123.755C128.515 47.848 129.523 47.848 129.523 43.144V20.856C129.523 16.208 128.403 16.152 123.699 15.984H123.251V12.4H137.643Z"/></svg>
+              <svg class="stele__ogham stele__ogham--3" viewBox="0 0 44 133" aria-hidden="true"><path d="M22 133V0M14 133L22 125L30 133M8 120L36 110M16 99H28M16 92H28M16 85H28M16 78H28M8 67L36 57M8 60L36 50M8 53L36 43M8 46L36 36M8 39L36 29M16 18H28"/></svg>
+              <span class="stele__rule">Не бери дело не по заряду</span>
+              <span class="stele__spacer"></span>
+              <span class="stele__line"></span>
+              <span class="stele__label"><span class="stele__label-calm">что будет, если нарушить?</span><span class="stele__label-broken">гейс нарушен</span></span>
+              <span class="stele__cons">Мало дело — остаток будет зудеть. Велико — заряд оборвётся на середине, и придёт откат.</span>
+              <svg class="stele__crack" viewBox="0 0 260 230" aria-hidden="true"><path class="stele__crack-main" d="M138 0L124 34L146 62L118 104L150 140L126 182L140 230"/><path class="stele__crack-branch" d="M118 104L92 120M150 140L178 150"/></svg>
+            </button>
+          </li>
+          <li class="geis__item">
+            <button class="stele" type="button" aria-pressed="false" aria-label="Гейс IV: Не отдавай рог в чужие руки. Нарушить">
+              <svg class="stele__num" viewBox="0 0 212 64" aria-hidden="true"><path d="M89.9407 12.4V51.6H75.4367V48.016H76.0527C80.8127 47.848 81.8207 47.848 81.8207 43.144V20.856C81.8207 16.208 80.7007 16.152 75.9967 15.984H75.5487V12.4H89.9407Z"/><path d="M136.563 12.4L121.891 51.6H114.443L101.787 17.72C101.171 16.096 99.6593 16.096 96.1873 15.984V12.4H108.563L119.483 42.192L130.403 12.4H136.563Z"/></svg>
+              <svg class="stele__ogham stele__ogham--4" viewBox="0 0 44 110" aria-hidden="true"><path d="M22 110V0M14 110L22 102L30 110M8 97L36 87M8 90L36 80M8 83L36 73M8 76L36 66M8 69L36 59M16 48H28M16 41H28M8 30L36 20M8 23L36 13"/></svg>
+              <span class="stele__rule">Не отдавай рог в чужие руки</span>
+              <span class="stele__spacer"></span>
+              <span class="stele__line"></span>
+              <span class="stele__label"><span class="stele__label-calm">что будет, если нарушить?</span><span class="stele__label-broken">гейс нарушен</span></span>
+              <span class="stele__cons">Для нового владельца он пуст. А твой гнев найдёт тебя, где бы ты ни был.</span>
+              <svg class="stele__crack" viewBox="0 0 260 230" aria-hidden="true"><path class="stele__crack-main" d="M138 0L124 34L146 62L118 104L150 140L126 182L140 230"/><path class="stele__crack-branch" d="M118 104L92 120M150 140L178 150"/></svg>
+            </button>
+          </li>
+          <li class="geis__item">
+            <button class="stele" type="button" aria-pressed="false" aria-label="Гейс V: Не ломай рог дальше. Нарушить">
+              <svg class="stele__num" viewBox="0 0 212 64" aria-hidden="true"><path d="M126.188 12.4L111.516 51.6H104.068L91.412 17.72C90.796 16.096 89.284 16.096 85.812 15.984V12.4H98.188L109.108 42.192L120.028 12.4H126.188Z"/></svg>
+              <svg class="stele__ogham stele__ogham--5" viewBox="0 0 44 119" aria-hidden="true"><path d="M22 119V0M14 119L22 111L30 119M22 101H40M22 94H40M22 87H40M22 80H40M22 64H40M22 57H40M16 41H28M16 34H28M8 23L36 13"/></svg>
+              <span class="stele__rule">Не ломай рог дальше</span>
+              <span class="stele__spacer"></span>
+              <span class="stele__line"></span>
+              <span class="stele__label"><span class="stele__label-calm">что будет, если нарушить?</span><span class="stele__label-broken">гейс нарушен</span></span>
+              <span class="stele__cons">Ещё одна трещина — и гнев вернётся ко всем, кто его сдавал. Разом.</span>
+              <svg class="stele__crack" viewBox="0 0 260 230" aria-hidden="true"><path class="stele__crack-main" d="M138 0L124 34L146 62L118 104L150 140L126 182L140 230"/><path class="stele__crack-branch" d="M118 104L92 120M150 140L178 150"/></svg>
+            </button>
+          </li>
+          <li class="geis__item">
+            <button class="stele" type="button" aria-pressed="false" aria-label="Гейс VI: Не копи заряд сверх меры. Нарушить">
+              <svg class="stele__num" viewBox="0 0 212 64" aria-hidden="true"><path d="M116.769 12.4L102.097 51.6H94.6488L81.9928 17.72C81.3768 16.096 79.8648 16.096 76.3928 15.984V12.4H88.7688L99.6888 42.192L110.609 12.4H116.769Z"/><path d="M135.607 12.4V51.6H121.103V48.016H121.719C126.479 47.848 127.487 47.848 127.487 43.144V20.856C127.487 16.208 126.367 16.152 121.663 15.984H121.215V12.4H135.607Z"/></svg>
+              <svg class="stele__ogham stele__ogham--6" viewBox="0 0 44 103" aria-hidden="true"><path d="M22 103V0M14 103L22 95L30 103M8 90L36 80M16 69H28M16 62H28M16 55H28M16 48H28M16 41H28M8 30L36 20M8 23L36 13"/></svg>
+              <span class="stele__rule">Не копи заряд сверх меры</span>
+              <span class="stele__spacer"></span>
+              <span class="stele__line"></span>
+              <span class="stele__label"><span class="stele__label-calm">что будет, если нарушить?</span><span class="stele__label-broken">гейс нарушен</span></span>
+              <span class="stele__cons">Переполненный рог вернёт гнев сам: весь сразу и в самый неподходящий миг.</span>
+              <svg class="stele__crack" viewBox="0 0 260 230" aria-hidden="true"><path class="stele__crack-main" d="M138 0L124 34L146 62L118 104L150 140L126 182L140 230"/><path class="stele__crack-branch" d="M118 104L92 120M150 140L178 150"/></svg>
+            </button>
+          </li>
+      </ul>
+      <img class="geis__ornament geis__ornament--bottom" src="images/geis-ornament.webp" alt="">
+    </section>
 
-        <ol class="steps">
-          <li class="step step--1">
-            <img class="step__img" src="images/step-1.gif" alt="Мраморный герой касается сломанного рога на колонне">
-            <p class="step__text">Шаг 1. Дотроньтесь до рога</p>
-          </li>
-          <li class="step step--2">
-            <img class="step__img" src="images/step-2.gif" alt="Мраморный герой сдерживает гнев, вокруг головы молнии">
-            <p class="step__text">Шаг 2. Успокойтесь</p>
-          </li>
-          <li class="step step--3">
-            <img class="step__img" src="images/step-3.gif" alt="Мраморный варвар стоит у сундука">
-            <p class="step__text">Шаг 3. Приготовьтесь к&nbsp;последствиям</p>
-          </li>
-        </ol>
-      </div>
+    <!-- 6. Эволюция рога: прокрутка выращивает резьбу -->
+    <section class="evo" aria-labelledby="evo-title">
+      <div class="evo__stage">
+        <h2 class="evo__title" id="evo-title">эволюция рога</h2>
+        <p class="evo__sub">Рог меняется вместе с&nbsp;гневом, который в&nbsp;нём копится</p>
+        <div class="evo__horn">
+          <video class="evo__video" poster="images/horn-growth-poster.jpg" muted playsinline preload="auto" aria-hidden="true">
+            <source src="images/horn-growth.webm" type="video/webm">
+            <source src="images/horn-growth.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="evo__leaves" aria-hidden="true">
+          <img class="evo__leaves-empty" src="images/leaves-empty.webp" alt="">
+          <img class="evo__leaves-full" src="images/leaves-full.webp" alt="">
+        </div>
+        <p class="evo__pct"><span class="visually-hidden">Заряд рога: </span><span class="evo__pct-value">0</span>%</p>
       </div>
     </section>
 
-    <!-- Слайд 3. Гнев проявляется: красное фото поверх серого.
-         Прокрутка проявляет его целиком, курсор — линза с эффектом pinch -->
-    <section class="slide slide--rage" aria-label="Спокойное лицо, на котором проявляется гнев">
-      <div class="slide__rim" aria-hidden="true"></div>
-      <div class="slide__panel rage">
-        <div class="rage__fallback" aria-hidden="true">
-          <img class="rage__img rage__img--grey" src="images/rage-grey.jpg" alt="">
-          <img class="rage__img rage__img--red" src="images/rage-red.jpg" alt="">
-        </div>
-        <canvas class="rage__canvas" aria-hidden="true"></canvas>
-      </div>
+    <!-- 7. Как рог меняет жизнь: змей растёт вместе со стадиями -->
+    <section class="path" aria-labelledby="path-title">
+      <img class="path__ogham" src="images/ogham.svg" alt="">
+      <h2 class="path__title" id="path-title">как рог меняет жизнь</h2>
+      <p class="path__sub">Типичный путь владельца: от&nbsp;первой вспышки до&nbsp;года с&nbsp;рогом</p>
+      <video class="path__serpent" poster="images/serpent-poster.jpg" muted playsinline preload="auto" aria-hidden="true">
+            <source src="images/serpent.webm" type="video/webm">
+            <source src="images/serpent.mp4" type="video/mp4">
+          </video>
+
+      <article class="stage stage--1 reveal">
+        <img class="stage__num" src="images/stage-1.svg" alt="Стадия I">
+        <p class="stage__when">точка отсчёта · до рога</p>
+        <h3 class="stage__title">Злость уходит в никуда</h3>
+        <p class="stage__text">Начальник, пробки, чужие комментарии. Вечер уходит на&nbsp;то, чтобы прокручивать чужие слова в&nbsp;голове. На&nbsp;своё сил не&nbsp;остаётся.</p>
+        <dl class="stage__scales">
+          <div class="scale"><dt class="scale__name">гнев</dt><dd class="scale__bars" data-value="5" data-tone="red"><span></span><span></span><span></span><span></span><span></span></dd></div>
+          <div class="scale"><dt class="scale__name">сделано</dt><dd class="scale__bars" data-value="1" data-tone="ink"><span></span><span></span><span></span><span></span><span></span></dd></div>
+          <div class="scale"><dt class="scale__name">свечение рога</dt><dd class="scale__bars" data-value="0" data-tone="red"><span></span><span></span><span></span><span></span><span></span></dd></div>
+        </dl>
+      </article>
+
+      <article class="stage stage--2 reveal">
+        <img class="stage__num" src="images/stage-2.svg" alt="Стадия II">
+        <p class="stage__when">первые недели</p>
+        <h3 class="stage__title">Касание — и&nbsp;злость становится делом</h3>
+        <p class="stage__text">Разозлились — коснулись рога. Внутри становится тихо, а&nbsp;вечером заряд уходит в&nbsp;учёбу, спорт или работу. Одна ночь вместо месяца.</p>
+        <dl class="stage__scales">
+          <div class="scale"><dt class="scale__name">гнев</dt><dd class="scale__bars" data-value="2" data-tone="red"><span></span><span></span><span></span><span></span><span></span></dd></div>
+          <div class="scale"><dt class="scale__name">сделано</dt><dd class="scale__bars" data-value="3" data-tone="ink"><span></span><span></span><span></span><span></span><span></span></dd></div>
+          <div class="scale"><dt class="scale__name">свечение рога</dt><dd class="scale__bars" data-value="2" data-tone="red"><span></span><span></span><span></span><span></span><span></span></dd></div>
+        </dl>
+      </article>
+
+      <article class="stage stage--3 reveal">
+        <img class="stage__num" src="images/stage-3.svg" alt="Стадия III">
+        <p class="stage__when">через год</p>
+        <h3 class="stage__title">Плохой день — хороший ресурс</h3>
+        <p class="stage__text">Раздражители больше не&nbsp;отнимают силы, они их дают. Злость работает на&nbsp;вас, а&nbsp;не&nbsp;против вас.</p>
+        <dl class="stage__scales">
+          <div class="scale"><dt class="scale__name">гнев</dt><dd class="scale__bars" data-value="1" data-tone="red"><span></span><span></span><span></span><span></span><span></span></dd></div>
+          <div class="scale"><dt class="scale__name">сделано</dt><dd class="scale__bars" data-value="5" data-tone="ink"><span></span><span></span><span></span><span></span><span></span></dd></div>
+          <div class="scale"><dt class="scale__name">свечение рога</dt><dd class="scale__bars" data-value="5" data-tone="red"><span></span><span></span><span></span><span></span><span></span></dd></div>
+        </dl>
+        <p class="stage__note">Рог светится ярче, чем в&nbsp;первый день. Так и&nbsp;должно быть.</p>
+      </article>
     </section>
 
-    <!-- Запас прокрутки, пока проявляется третий слайд -->
-    <div class="slides__tail" aria-hidden="true"></div>
-
-    <!-- Слайд 4. Отзывы: бесконечное поле окон, тянется мышью во все стороны.
-         Список ниже — источник: scripts.js раскладывает его по окнам
-         в шахматном порядке (отзыв — фото — отзыв…) -->
-    <section class="slide slide--reviews" aria-labelledby="reviews-title">
-      <div class="slide__rim" aria-hidden="true"></div>
-      <div class="slide__panel reviews">
-        <h2 class="visually-hidden" id="reviews-title">Отзывы</h2>
-
-        <ul class="reviews__source visually-hidden">
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Сдал гнев в понедельник. Во вторник он вернулся вместе с моей бывшей.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Артём, 27</span><span class="review__count">Гнев сдан: 3 раза</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Рог тёплый на ощупь. Начальник теперь кажется милым. Подозрительно.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Вика, 31</span><span class="review__count">Гнев сдан: 1 раз</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Шаг 2 дался тяжелее всего. Успокаивался три дня, зато сундук цел.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Глеб, 24</span><span class="review__count">Гнев сдан: 2 раза</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Взяла рог на семейный ужин. Впервые за десять лет никто не спорил о политике.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Лиза, 35</span><span class="review__count">Гнев сдан: 7 раз</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Гнев вернулся ровно через месяц, как и обещали. За пунктуальность пять звёзд.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Тимур, 29</span><span class="review__count">Гнев сдан: 4 раза</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <p class="review review--motto">Отдай гнев сейчас&nbsp; - испытай его потом</p>
-          </li>
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Купил второй рог для соседа с перфоратором. Теперь мы оба спокойны. Пока.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Олег, 42</span><span class="review__count">Гнев сдан: 12 раз</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Положил рог под подушку. Всю ночь снились мраморные греки, пинающие сундуки.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Даня, 19</span><span class="review__count">Гнев сдан: 1 раз</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Отдала гнев за пробки. Теперь стою в них с очень спокойной улыбкой.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Марина, 33</span><span class="review__count">Гнев сдан: 9 раз</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Не верил, пока не дотронулся. Теперь верю и немного боюсь.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Саша, 22</span><span class="review__count">Гнев сдан: 1 раз</span></figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure class="review">
-              <blockquote class="review__text">Гнев вернулся и привёл друзей. Претензий не имею: нас предупреждали.</blockquote>
-              <figcaption class="review__meta"><span class="review__name">Ника, 26</span><span class="review__count">Гнев сдан: 5 раз</span></figcaption>
-            </figure>
-          </li>
-        </ul>
-
-        <div class="reviews__faces" hidden>
-          <img class="reviews__face" src="images/face-1.jpg" alt="">
-          <img class="reviews__face" src="images/face-2.jpg" alt="">
-          <img class="reviews__face" src="images/face-3.jpg" alt="">
-        </div>
-
-        <div class="reviews__field" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- Слайд 5. Рогатый бог: серебряный рельеф, курсор — фонарь -->
-    <section class="slide slide--relief" aria-labelledby="relief-title">
-      <div class="slide__rim" aria-hidden="true"></div>
-      <div class="slide__panel relief">
-        <img class="relief__img" src="images/horned-god.jpg" alt="Рогатый бог с оленьими рогами сидит среди зверей, в одной руке гривна, в другой змея. Серебряный рельеф">
-        <canvas class="relief__canvas" aria-hidden="true"></canvas>
-        <div class="relief__caption">
-          <h2 class="relief__title" id="relief-title">Рогатый бог</h2>
-          <p class="relief__note">Котёл из Гундеструпа, серебро, I&nbsp;в. до&nbsp;н.&nbsp;э.</p>
-          <p class="relief__hint">Посветите курсором</p>
-        </div>
-      </div>
+    <!-- 8. Вопросы и ответы -->
+    <section class="faq" aria-labelledby="faq-title">
+      <p class="faq__label">вопросы и ответы</p>
+      <h2 class="faq__title" id="faq-title"><img src="images/title-faq.svg" alt="Сомнения"></h2>
+      <ol class="faq__list">
+        <li class="faq__item is-open">
+          <button class="faq__q" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+            <span class="faq__num">01</span>
+            <span class="faq__question">Что будет, если коснуться рога без злости?</span>
+            <span class="faq__sign" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>Ничего. Рог берёт только гнев. Грусть, страх и обида останутся с вами: можно быть спокойным, но грустным.</p></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+            <span class="faq__num">02</span>
+            <span class="faq__question">Можно ли отдать свой гнев другому человеку?</span>
+            <span class="faq__sign" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>Нет. Рог помнит, чей это гнев. Заряд возвращается только тому, кто его сдал.</p></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+            <span class="faq__num">03</span>
+            <span class="faq__question">Что, если во время отдачи думать об обидчике?</span>
+            <span class="faq__sign" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Заряд выйдет обратно злостью, причём адресной. Рог заряжает дело, а не месть.</p></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+            <span class="faq__num">04</span>
+            <span class="faq__question">Можно ли подарить или продать заряженный рог?</span>
+            <span class="faq__sign" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>Для нового владельца он пуст. А ваш гнев найдёт вас при переполнении, где бы вы ни были.</p></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+            <span class="faq__num">05</span>
+            <span class="faq__question">Я потерял рог. Заряд пропал?</span>
+            <span class="faq__sign" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Нет, он остаётся вашим. Переполнение настигнет вас и без рога.</p></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+            <span class="faq__num">06</span>
+            <span class="faq__question">Можно ли отдавать заряд частями?</span>
+            <span class="faq__sign" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>Да. Рог отдаёт столько, сколько нужно для выбранного дела, остальное ждёт внутри. Но только одно дело за раз.</p></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
+            <span class="faq__num">07</span>
+            <span class="faq__question">Почему рог сломан?</span>
+            <span class="faq__sign" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>Мы не знаем наверняка. Возможно, у него уже был владелец, который ушёл, так и не потратив заряд.</p></div>
+        </li>
+      </ol>
     </section>
 
   </main>
+
+  <footer class="footer">
+    <div class="footer__row">
+      <p>© Kernunn, I век н.&nbsp;э. — наши дни</p>
+      <p>Епураш Матвей</p>
+      <p>Пащенко Олег</p>
+    </div>
+    <div class="footer__ornament" aria-hidden="true"><img src="images/footer-ornament.webp" alt="" loading="lazy"></div>
+  </footer>
 
   <script src="Javascripts/scripts.js"></script>
 </body>
