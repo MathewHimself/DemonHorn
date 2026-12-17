@@ -247,11 +247,11 @@ button {
   opacity: 0;
 }
 
-.exchange__stone.is-active { opacity: 1; }
+.exchange__stone.is-active { opacity: 1; pointer-events: auto; cursor: grab; }
 
 /* Загрузка: сначала сплетается змея, потом из неё проступает рельеф.
    Без JS сразу виден камень, змея спрятана. */
-.exchange__art.js-loader:not(.is-ready) .exchange__stone { opacity: 0; }
+.exchange__art.js-loader:not(.is-ready) .exchange__stone { opacity: 0; pointer-events: none; }
 
 .exchange__snake {
   opacity: 0;

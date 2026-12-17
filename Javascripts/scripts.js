@@ -99,6 +99,18 @@
     });
   }
 
+  // Касание камня — он дрожит, как рог на первом экране
+  document.querySelectorAll('.exchange__stone').forEach((stone) => {
+    stone.addEventListener('click', () => {
+      stone.classList.remove('is-touched');
+      void stone.offsetWidth; // перезапуск при повторном касании
+      stone.classList.add('is-touched');
+    });
+    stone.addEventListener('animationend', (e) => {
+      if (e.animationName === 'stone-take') stone.classList.remove('is-touched');
+    });
+  });
+
   // ---------- 4. Вкладки «куда перенаправить гнев» ----------
   // Перед каждым рельефом играет загрузка — змеи сплетаются в узел, держатся
   // и расплетаются (видео из гифки макета, 3,3 с). Рельеф проступает,
