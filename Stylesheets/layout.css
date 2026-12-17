@@ -275,6 +275,8 @@ button {
 .exchange__snake {
   opacity: 0;
   transform: scale(0.96);
+  mix-blend-mode: multiply; /* видео на белом: белое растворяется в фоне */
+  pointer-events: none;
   position: absolute;
   left: calc(var(--u) * 639);
   top: calc(var(--u) * 166);
