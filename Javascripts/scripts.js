@@ -53,12 +53,13 @@
 
   // ---------- 4. Вкладки «куда перенаправить гнев» ----------
   // Перед каждым рельефом играет загрузка — змея из гифки сплетается в узел
-  // (1,5 с), держится, а когда начинает расплетаться, из неё проступает камень.
+  // (1 с), держится, а когда начинает расплетаться, из неё проступает камень.
+  // Гифка ускорена в 1,5 раза: целиком она длится 3,3 с.
   const tabs = [...document.querySelectorAll('.exchange__tab')];
   const art = document.querySelector('.exchange__art');
   const snake = art?.querySelector('.exchange__snake');
-  const SNAKE_SHOW_STONE = reduce ? 0 : 3400; // мс от начала: камень появляется
-  const SNAKE_END = reduce ? 0 : 4900;        // мс: змея исчезает (гифка длится 4,98 с)
+  const SNAKE_SHOW_STONE = reduce ? 0 : 2250; // мс от начала: камень появляется
+  const SNAKE_END = reduce ? 0 : 3250;        // мс: змея исчезает (гифка длится 3,32 с)
 
   let snakeBlob = null;
   let snakeUrl = '';
