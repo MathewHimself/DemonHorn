@@ -34,20 +34,74 @@
   // ---------- 1. Касание рога ----------
   const horn = document.querySelector('.hero__horn');
   const touch = document.querySelector('.hero__touch');
+  // По касанию рог проигрывает свою эволюцию по кругу (прозрачный анимированный WebP),
+  // повторное касание возвращает его в исходный вид
+  const hornImg = horn?.querySelector('img');
+  const hornStatic = hornImg?.getAttribute('src');
+  let hornLoop = null; // Promise<Blob>, качаем один раз
+  const loadLoop = () => {
+    if (!hornLoop) {
+      hornLoop = fetch('images/horn-loop.webp')
+        .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
+        .catch(() => { hornLoop = null; return null; });
+    }
+    return hornLoop;
+  };
+  let loopUrl = '';
+  let hornRun = 0;
+  const startLoop = () => {
+    const id = ++hornRun;
+    horn.setAttribute('aria-pressed', 'true');
+    horn.classList.add('is-playing');
+    loadLoop().then((blob) => {
+      if (!blob || id !== hornRun) return;
+      // новый адрес у той же картинки — анимация всегда стартует с первой стадии
+      const url = URL.createObjectURL(blob);
+      const pre = new Image();
+      pre.src = url;
+      (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        if (id !== hornRun) { URL.revokeObjectURL(url); return; }
+        if (loopUrl) URL.revokeObjectURL(loopUrl);
+        loopUrl = url;
+        hornImg.src = url;
+      });
+    });
+  };
+  const stopLoop = () => {
+    hornRun++;
+    horn.setAttribute('aria-pressed', 'false');
+    horn.classList.remove('is-playing');
+    hornImg.src = hornStatic;
+    if (loopUrl) { URL.revokeObjectURL(loopUrl); loopUrl = ''; }
+  };
+  if (horn && hornImg) {
+    // подгружаем заранее, когда страница освободится, чтобы касание срабатывало сразу
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+    window.addEventListener('load', () => idle(loadLoop), { once: true });
+  }
+
   if (horn && touch) {
     let timer = 0;
+    horn.setAttribute('aria-pressed', 'false');
     horn.addEventListener('click', () => {
+      if (horn.classList.contains('is-playing')) {
+        stopLoop();
+        clearTimeout(timer);
+        horn.classList.remove('is-touched');
+        touch.textContent = 'коснитесь';
+        touch.classList.remove('is-angry');
+        return;
+      }
+
       horn.classList.remove('is-touched');
       void horn.offsetWidth; // перезапуск анимации при повторном касании
       horn.classList.add('is-touched');
       touch.textContent = 'гнев принят';
       touch.classList.add('is-angry');
+      if (hornImg) startLoop();
+
       clearTimeout(timer);
-      timer = setTimeout(() => {
-        horn.classList.remove('is-touched');
-        touch.textContent = 'коснитесь';
-        touch.classList.remove('is-angry');
-      }, 2200);
+      timer = setTimeout(() => horn.classList.remove('is-touched'), 2200);
     });
   }
 
