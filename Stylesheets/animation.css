@@ -31,11 +31,11 @@
 .exchange__snake { transition: opacity 0.4s ease, transform 0.4s ease; }
 
 /* Рельефы парят вверх-вниз */
-.exchange__stone { animation: stone-float 4.6s ease-in-out infinite alternate; }
+.exchange__stone { animation: stone-float 2.6s ease-in-out infinite alternate; }
 
 @keyframes stone-float {
-  from { translate: 0 calc(var(--u) * -14); }
-  to   { translate: 0 calc(var(--u) * 14); }
+  from { translate: 0 calc(var(--u) * -28); }
+  to   { translate: 0 calc(var(--u) * 28); }
 }
 
 /* Стела трескается */
