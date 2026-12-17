@@ -52,39 +52,62 @@
   }
 
   // ---------- 4. Вкладки «куда перенаправить гнев» ----------
-  // Перед каждым рельефом играет загрузка — змея из гифки сплетается в узел
-  // (1 с), держится, а когда начинает расплетаться, из неё проступает камень.
-  // Гифка ускорена в 1,5 раза: целиком она длится 3,3 с.
+  // Перед каждым рельефом играет загрузка — гифка со змеёй целиком, от первого
+  // кадра до последнего (3,3 с, ускорена в 1,5 раза). Когда она доиграла,
+  // змея гаснет и проступает рельеф.
+  // Чтобы гифка каждый раз шла с начала, картинка создаётся заново
+  // с новым адресом: у одной и той же картинки браузер продолжает анимацию.
   const tabs = [...document.querySelectorAll('.exchange__tab')];
   const art = document.querySelector('.exchange__art');
-  const snake = art?.querySelector('.exchange__snake');
-  const SNAKE_SHOW_STONE = reduce ? 0 : 2250; // мс от начала: камень появляется
-  const SNAKE_END = reduce ? 0 : 3250;        // мс: змея исчезает (гифка длится 3,32 с)
+  const SNAKE_MS = 3450; // длина гифки 3,32 с + запас, чтобы последний кадр точно успел
 
+  let snakeEl = art?.querySelector('.exchange__snake') || null;
+  const snakeSrc = snakeEl?.getAttribute('src') || '';
   let snakeBlob = null;
   let snakeUrl = '';
-  let timers = [];
-  const snakeReady = snake
-    ? fetch(snake.getAttribute('src')).then((r) => r.blob()).then((b) => { snakeBlob = b; }).catch(() => {})
+  let playId = 0;
+  let timer = 0;
+
+  const snakeReady = snakeSrc
+    ? fetch(snakeSrc).then((r) => (r.ok ? r.blob() : null)).then((b) => { snakeBlob = b; }).catch(() => {})
     : Promise.resolve();
 
-  const playLoader = () => {
-    if (!art || !snake) return;
-    timers.forEach(clearTimeout);
-    art.classList.remove('is-ready');
-    if (reduce) { art.classList.add('is-ready'); return; }
-    // новый адрес картинки — анимация начинается с первого кадра
+  const freshSnakeUrl = () => {
     if (snakeBlob) {
       const old = snakeUrl;
       snakeUrl = URL.createObjectURL(snakeBlob);
-      snake.src = snakeUrl;
-      if (old) setTimeout(() => URL.revokeObjectURL(old), 1000);
+      if (old) setTimeout(() => URL.revokeObjectURL(old), 2000);
+      return snakeUrl;
     }
-    art.classList.add('is-snake');
-    timers = [
-      setTimeout(() => art.classList.add('is-ready'), SNAKE_SHOW_STONE),
-      setTimeout(() => art.classList.remove('is-snake'), SNAKE_END),
-    ];
+    return `${snakeSrc}?play=${playId}`; // запасной путь: новый адрес — новая анимация
+  };
+
+  const playLoader = () => {
+    if (!art || !snakeEl) return;
+    clearTimeout(timer);
+    art.classList.remove('is-ready');
+    if (reduce) { art.classList.add('is-ready'); return; }
+
+    const id = ++playId;
+    art.classList.remove('is-snake');
+    const img = new Image();
+    img.className = 'exchange__snake';
+    img.alt = '';
+    img.src = freshSnakeUrl();
+    const start = () => {
+      if (id !== playId) return; // уже нажали другую вкладку
+      snakeEl.replaceWith(img);
+      snakeEl = img;
+      // класс ставим в следующем кадре, чтобы змея плавно проявилась
+      requestAnimationFrame(() => {
+        art.classList.add('is-snake');
+        timer = setTimeout(() => {
+          art.classList.remove('is-snake');
+          art.classList.add('is-ready');
+        }, SNAKE_MS);
+      });
+    };
+    (img.decode ? img.decode() : Promise.resolve()).then(start, start);
   };
 
   if (art) {

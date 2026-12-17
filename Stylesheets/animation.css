@@ -28,7 +28,7 @@
 .exchange__stone { transition: opacity 0.5s ease, transform 0.5s ease; transform: scale(0.97); }
 .exchange__stone.is-active { transform: scale(1); }
 .exchange__tab { transition: color 0.2s ease, font-size 0.25s ease; }
-.exchange__snake { transition: opacity 0.6s ease, transform 0.6s ease; }
+.exchange__snake { transition: opacity 0.4s ease, transform 0.4s ease; }
 
 /* Рельефы парят вверх-вниз */
 .exchange__stone { animation: stone-float 4.6s ease-in-out infinite alternate; }
