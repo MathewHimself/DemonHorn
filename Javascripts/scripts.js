@@ -34,74 +34,68 @@
   // ---------- 1. Касание рога ----------
   const horn = document.querySelector('.hero__horn');
   const touch = document.querySelector('.hero__touch');
-  // По касанию рог проигрывает свою эволюцию по кругу (прозрачный анимированный WebP),
-  // повторное касание возвращает его в исходный вид
+  // Каждое касание проращивает узор на шаг: играет короткий отрезок гифки
+  // эволюции (прозрачный WebP, проигрывается один раз и замирает на последнем кадре).
+  // После шести касаний узор заполнен полностью.
   const hornImg = horn?.querySelector('img');
-  const hornStatic = hornImg?.getAttribute('src');
-  let hornLoop = null; // Promise<Blob>, качаем один раз
-  const loadLoop = () => {
-    if (!hornLoop) {
-      hornLoop = fetch('images/horn-loop.webp')
+  const STEPS = [27, 27, 27, 30, 30, 31]; // кадров в каждом шаге, 40 мс на кадр
+  const stepBlobs = []; // Promise<Blob> на каждый шаг, качаем один раз
+  const loadStep = (i) => {
+    if (!stepBlobs[i]) {
+      stepBlobs[i] = fetch(`images/horn-step-${i + 1}.webp`)
         .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
-        .catch(() => { hornLoop = null; return null; });
+        .catch(() => { stepBlobs[i] = null; return null; });
     }
-    return hornLoop;
+    return stepBlobs[i];
   };
-  let loopUrl = '';
-  let hornRun = 0;
-  const startLoop = () => {
-    const id = ++hornRun;
-    horn.setAttribute('aria-pressed', 'true');
-    horn.classList.add('is-playing');
-    loadLoop().then((blob) => {
-      if (!blob || id !== hornRun) return;
-      // новый адрес у той же картинки — анимация всегда стартует с первой стадии
+  let step = 0;     // сколько шагов уже показано
+  let queued = 0;   // касания, накопленные во время проигрывания
+  let busy = false;
+  let stepUrl = '';
+  const playNext = () => {
+    if (busy || queued === 0) return;
+    if (step >= STEPS.length) { queued = 0; return; }
+    busy = true;
+    queued--;
+    const i = step;
+    loadStep(i).then((blob) => {
+      if (!blob) { busy = false; return; }
+      // новый адрес — анимация каждого шага стартует с начала
       const url = URL.createObjectURL(blob);
       const pre = new Image();
       pre.src = url;
       (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => {
-        if (id !== hornRun) { URL.revokeObjectURL(url); return; }
-        if (loopUrl) URL.revokeObjectURL(loopUrl);
-        loopUrl = url;
+        if (stepUrl) URL.revokeObjectURL(stepUrl);
+        stepUrl = url;
         hornImg.src = url;
+        step = i + 1;
+        horn.setAttribute('aria-label', step < STEPS.length ? 'Коснуться рога' : 'Узор на роге заполнен');
+        setTimeout(() => { busy = false; playNext(); }, STEPS[i] * 40);
       });
     });
   };
-  const stopLoop = () => {
-    hornRun++;
-    horn.setAttribute('aria-pressed', 'false');
-    horn.classList.remove('is-playing');
-    hornImg.src = hornStatic;
-    if (loopUrl) { URL.revokeObjectURL(loopUrl); loopUrl = ''; }
-  };
   if (horn && hornImg) {
-    // подгружаем заранее, когда страница освободится, чтобы касание срабатывало сразу
+    // подгружаем шаги заранее, когда страница освободится, чтобы касание срабатывало сразу
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
-    window.addEventListener('load', () => idle(loadLoop), { once: true });
+    window.addEventListener('load', () => idle(() => STEPS.forEach((_, i) => loadStep(i))), { once: true });
   }
 
   if (horn && touch) {
     let timer = 0;
-    horn.setAttribute('aria-pressed', 'false');
     horn.addEventListener('click', () => {
-      if (horn.classList.contains('is-playing')) {
-        stopLoop();
-        clearTimeout(timer);
-        horn.classList.remove('is-touched');
-        touch.textContent = 'коснитесь';
-        touch.classList.remove('is-angry');
-        return;
-      }
-
       horn.classList.remove('is-touched');
       void horn.offsetWidth; // перезапуск анимации при повторном касании
       horn.classList.add('is-touched');
       touch.textContent = 'гнев принят';
       touch.classList.add('is-angry');
-      if (hornImg) startLoop();
+      if (hornImg && step + queued < STEPS.length) { queued++; playNext(); }
 
       clearTimeout(timer);
-      timer = setTimeout(() => horn.classList.remove('is-touched'), 2200);
+      timer = setTimeout(() => {
+        horn.classList.remove('is-touched');
+        touch.textContent = 'коснитесь';
+        touch.classList.remove('is-angry');
+      }, 2200);
     });
   }
 

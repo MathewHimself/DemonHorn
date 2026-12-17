@@ -77,25 +77,6 @@ button {
 
 .hero__ogham { top: calc(var(--u) * 125.7); }
 
-.hero__ornament {
-  position: absolute;
-  left: calc(var(--u) * 200);
-  top: calc(var(--u) * 163);
-  width: calc(var(--u) * 1476.28);
-  height: calc(var(--u) * 693.67);
-  pointer-events: none;
-}
-
-/* Орнамент в макете лежит повёрнутым и отражённым */
-.hero__ornament img {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--u) * 472.98);
-  height: calc(var(--u) * 1418.93);
-  transform: translate(-50%, -50%) rotate(-80.8deg) scaleY(-1);
-}
-
 .hero__touch,
 .hero__motto,
 .concept__motto {
