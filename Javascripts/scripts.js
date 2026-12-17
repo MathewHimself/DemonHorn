@@ -76,6 +76,16 @@
     if (reduce) { showStone(id); return; }
 
     snake.onended = () => showStone(id);
+    // камень проявляется, пока догорают последние обрывки змей,
+    // а не после полностью пустого кадра — пауза вдвое короче
+    const LEAD = 0.3;
+    const watch = () => {
+      if (id !== playId || art.classList.contains('is-ready')) return;
+      const d = snake.duration;
+      if (d && !snake.seeking && snake.currentTime > 0.5 && snake.currentTime >= d - LEAD) { showStone(id); return; }
+      requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
     try { snake.currentTime = 0; } catch (e) { /* метаданные ещё не загружены */ }
     const p = snake.play();
     art.classList.add('is-snake');
