@@ -52,10 +52,57 @@
   }
 
   // ---------- 4. Вкладки «куда перенаправить гнев» ----------
+  // Перед каждым рельефом играет загрузка — змея из гифки сплетается в узел
+  // (1,5 с), держится, а когда начинает расплетаться, из неё проступает камень.
   const tabs = [...document.querySelectorAll('.exchange__tab')];
   const art = document.querySelector('.exchange__art');
+  const snake = art?.querySelector('.exchange__snake');
+  const SNAKE_SHOW_STONE = reduce ? 0 : 3400; // мс от начала: камень появляется
+  const SNAKE_END = reduce ? 0 : 4900;        // мс: змея исчезает (гифка длится 4,98 с)
+
+  let snakeBlob = null;
+  let snakeUrl = '';
+  let timers = [];
+  const snakeReady = snake
+    ? fetch(snake.getAttribute('src')).then((r) => r.blob()).then((b) => { snakeBlob = b; }).catch(() => {})
+    : Promise.resolve();
+
+  const playLoader = () => {
+    if (!art || !snake) return;
+    timers.forEach(clearTimeout);
+    art.classList.remove('is-ready');
+    if (reduce) { art.classList.add('is-ready'); return; }
+    // новый адрес картинки — анимация начинается с первого кадра
+    if (snakeBlob) {
+      const old = snakeUrl;
+      snakeUrl = URL.createObjectURL(snakeBlob);
+      snake.src = snakeUrl;
+      if (old) setTimeout(() => URL.revokeObjectURL(old), 1000);
+    }
+    art.classList.add('is-snake');
+    timers = [
+      setTimeout(() => art.classList.add('is-ready'), SNAKE_SHOW_STONE),
+      setTimeout(() => art.classList.remove('is-snake'), SNAKE_END),
+    ];
+  };
+
+  if (art) {
+    art.classList.add('js-loader');
+    // первая загрузка — когда блок доезжает до экрана
+    if ('IntersectionObserver' in window) {
+      const once = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        once.disconnect();
+        snakeReady.then(playLoader);
+      }, { threshold: 0.35 });
+      once.observe(art);
+    } else {
+      art.classList.add('is-ready');
+    }
+  }
+
   const select = (tab, focus) => {
-    art?.classList.add('is-revealed'); // змея уступает место рельефу
+    const changed = tab.getAttribute('aria-selected') !== 'true';
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
@@ -63,6 +110,7 @@
       document.getElementById(t.getAttribute('aria-controls'))?.classList.toggle('is-active', on);
     });
     if (focus) tab.focus();
+    if (changed) playLoader();
   };
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => select(tab));

@@ -30,6 +30,14 @@
 .exchange__tab { transition: color 0.2s ease, font-size 0.25s ease; }
 .exchange__snake { transition: opacity 0.6s ease, transform 0.6s ease; }
 
+/* Рельефы парят вверх-вниз */
+.exchange__stone { animation: stone-float 4.6s ease-in-out infinite alternate; }
+
+@keyframes stone-float {
+  from { translate: 0 calc(var(--u) * -14); }
+  to   { translate: 0 calc(var(--u) * 14); }
+}
+
 /* Стела трескается */
 .stele { transition: background-color 0.35s ease, box-shadow 0.35s ease; }
 .stele__num { transition: fill 0.3s ease; }

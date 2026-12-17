@@ -268,10 +268,13 @@ button {
 
 .exchange__stone.is-active { opacity: 1; }
 
-/* Змея сплетается поверх камня; после выбора направления уходит и открывает рельеф */
-.exchange__art.is-revealed .exchange__snake { opacity: 0; transform: scale(1.04); }
+/* Загрузка: сначала сплетается змея, потом из неё проступает рельеф.
+   Без JS сразу виден камень, змея спрятана. */
+.exchange__art.js-loader:not(.is-ready) .exchange__stone { opacity: 0; }
 
 .exchange__snake {
+  opacity: 0;
+  transform: scale(0.96);
   position: absolute;
   left: calc(var(--u) * 639);
   top: calc(var(--u) * 166);
@@ -295,6 +298,8 @@ button {
   line-height: 1.21;
   color: var(--grey-1);
 }
+
+.exchange__art.is-snake .exchange__snake { opacity: 1; transform: scale(1); }
 
 .exchange__tab:hover { color: var(--ink); }
 
