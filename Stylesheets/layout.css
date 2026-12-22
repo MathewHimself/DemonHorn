@@ -17,8 +17,8 @@
   --red: #EB0B0B;
   --kernunn: #D43232;
 
-  --font-main: "Inter", system-ui, sans-serif;
-  --font-label: "Pragmatica", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-main: "Pragmatica", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Pragmatica", "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-num: "Ruslan Display", serif;
 }
 
