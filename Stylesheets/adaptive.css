@@ -211,25 +211,25 @@
   /* ---------- Футер ---------- */
   .footer {
     height: auto;
-    padding: 40px 5vw 32px;
+    padding: 32px 5vw 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
   }
 
-  .footer__row {
+  .footer p {
     position: static;
-    flex-direction: column;
-    gap: 8px;
     font-size: 12px;
     white-space: normal;
   }
 
-  .footer__ornament {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 90vw;
-    height: 30vw;
+  .footer__god {
+    position: static;
+    translate: none;
+    width: 60vw;
+    height: 60vw;
     margin-top: 24px;
   }
-
-  .footer__ornament img { width: 30vw; height: 90vw; }
 }
