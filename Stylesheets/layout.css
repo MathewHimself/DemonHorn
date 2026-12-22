@@ -17,6 +17,9 @@
   --red: #EB0B0B;
   --kernunn: #D43232;
 
+  /* Наборный текст: 16 px на экране 1536 (20 px макета 1920), на телефоне — 16 px */
+  --text: calc(var(--u) * 20);
+
   --font-main: "Pragmatica", "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-label: "Pragmatica", "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-num: "Ruslan Display", serif;
@@ -83,7 +86,7 @@ button {
   position: absolute;
   translate: -50% 0;
   font-family: var(--font-label);
-  font-size: calc(var(--u) * 22);
+  font-size: var(--text);
   line-height: 0.862;
   text-align: center;
   text-transform: uppercase;
@@ -204,13 +207,13 @@ button {
 }
 
 .step__name {
-  font-size: calc(var(--u) * 22);
+  font-size: var(--text);
   line-height: calc(28 / 22);
   text-transform: uppercase;
 }
 
 .step__note {
-  font-size: calc(var(--u) * 18);
+  font-size: var(--text);
   line-height: calc(26 / 18);
   color: var(--grey-1);
 }
@@ -329,14 +332,14 @@ button {
   top: calc(var(--u) * 250);
   width: calc(var(--u) * 900);
   font-weight: 300;
-  font-size: calc(var(--u) * 22);
+  font-size: var(--text);
   line-height: calc(30 / 22);
   color: var(--grey-2);
 }
 
 .geis__hint {
   top: calc(var(--u) * 332);
-  font-size: calc(var(--u) * 14);
+  font-size: var(--text);
   line-height: 1.21;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -397,7 +400,7 @@ button {
 
 .stele__rule {
   width: calc(var(--u) * 212);
-  font-size: calc(var(--u) * 20);
+  font-size: var(--text);
   line-height: calc(26 / 20);
   text-transform: uppercase;
   text-decoration: line-through;
@@ -417,7 +420,7 @@ button {
   position: relative;
   display: grid;
   width: calc(var(--u) * 212);
-  font-size: calc(var(--u) * 13);
+  font-size: var(--text);
   line-height: 1.21;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -431,7 +434,7 @@ button {
   width: calc(var(--u) * 212);
   height: calc(var(--u) * 148);
   font-weight: 300;
-  font-size: calc(var(--u) * 18);
+  font-size: var(--text);
   line-height: calc(24 / 18);
   color: var(--bg);
   opacity: 0;
@@ -527,7 +530,7 @@ button {
 
 .evo__sub {
   top: calc(var(--u) * 160);
-  font-size: calc(var(--u) * 22);
+  font-size: var(--text);
   line-height: 1.07;
   color: var(--grey-2);
   z-index: 1;
@@ -605,7 +608,7 @@ button {
 
 .path__sub {
   top: calc(var(--u) * 222);
-  font-size: calc(var(--u) * 22);
+  font-size: var(--text);
   line-height: 1.21;
   color: var(--grey-2);
 }
@@ -641,7 +644,7 @@ button {
 }
 
 .stage__when {
-  font-size: calc(var(--u) * 18);
+  font-size: var(--text);
   line-height: 1.21;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -656,7 +659,7 @@ button {
 
 .stage__text {
   font-weight: 300;
-  font-size: calc(var(--u) * 24);
+  font-size: var(--text);
   line-height: calc(32 / 24);
 }
 
@@ -678,7 +681,7 @@ button {
 
 .scale__name {
   width: calc(var(--u) * 210);
-  font-size: calc(var(--u) * 18);
+  font-size: var(--text);
   line-height: 1.21;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -702,7 +705,7 @@ button {
 
 .stage__note {
   font-weight: 300;
-  font-size: calc(var(--u) * 20);
+  font-size: var(--text);
   line-height: calc(28 / 20);
   color: var(--grey-2);
 }
@@ -714,7 +717,7 @@ button {
 }
 
 .faq__label {
-  font-size: calc(var(--u) * 22);
+  font-size: var(--text);
   line-height: 0.86;
   text-transform: uppercase;
 }
@@ -752,7 +755,7 @@ button {
 .faq__question {
   flex: 1 0 0;
   min-width: 0;
-  font-size: calc(var(--u) * 22);
+  font-size: var(--text);
   line-height: calc(28 / 22);
   text-transform: uppercase;
 }
@@ -762,7 +765,7 @@ button {
 .faq__sign {
   flex: none;
   width: calc(var(--u) * 32);
-  font-size: calc(var(--u) * 22);
+  font-size: var(--text);
   line-height: calc(28 / 22);
   text-align: right;
 }
@@ -781,7 +784,7 @@ button {
   min-height: 0;
   width: calc(var(--u) * 728);
   padding-left: calc(var(--u) * 88);
-  font-size: calc(var(--u) * 18);
+  font-size: var(--text);
   line-height: calc(26 / 18);
   color: var(--grey-1);
 }
@@ -800,7 +803,7 @@ button {
 .footer p {
   position: absolute;
   top: calc(var(--u) * 51);
-  font-size: calc(var(--u) * 22);
+  font-size: var(--text);
   line-height: calc(28 / 22);
   text-transform: uppercase;
   white-space: nowrap;

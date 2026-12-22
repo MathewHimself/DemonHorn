@@ -5,6 +5,8 @@
 
 @media (max-width: 760px) {
 
+  :root { --text: 16px; }
+
   /* ---------- 1. Первый экран: крупнее, обрезан по краям ---------- */
   .hero {
     --u: calc(100vw / 1300);
@@ -14,14 +16,14 @@
   .hero__horn { margin-left: calc(var(--u) * -310); }
 
   .hero__touch,
-  .hero__motto { font-size: 11px; }
+  .hero__motto { font-size: var(--text); }
 
   .hero__title { width: calc(var(--u) * 800); top: calc(var(--u) * 762); }
 
   /* ---------- 2. Огам ---------- */
   .concept { height: 70vw; }
   .concept__ogham { width: 88vw; height: calc(88vw * 80 / 890); top: 42%; }
-  .concept__motto { left: 50%; top: 62%; font-size: 11px; }
+  .concept__motto { left: 50%; top: 62%; font-size: var(--text); }
 
   /* ---------- 3. Как пользоваться ---------- */
   .howto {
@@ -38,8 +40,8 @@
   .step { gap: 16px; padding: 16px 0; }
   .step__mark { width: 72px; height: 72px; }
   .step__text { gap: 6px; }
-  .step__name { font-size: 15px; }
-  .step__note { font-size: 13px; }
+  .step__name { font-size: var(--text); }
+  .step__note { font-size: var(--text); }
 
   /* ---------- 4. Обмен гнева ---------- */
   .exchange {
@@ -110,8 +112,8 @@
 
   .geis__ornament { width: 70vw; height: auto; margin: 0 auto; }
   .geis__title { margin-top: 28px; font-size: 18px; }
-  .geis__lead { width: auto; margin: 10px 5vw 0; font-size: 14px; }
-  .geis__hint { margin-top: 12px; font-size: 10px; white-space: normal; }
+  .geis__lead { width: auto; margin: 10px 5vw 0; font-size: var(--text); }
+  .geis__hint { margin-top: 12px; font-size: var(--text); white-space: normal; }
   .geis__hint::before { content: "нажмите или "; }
 
   .geis__list {
@@ -133,7 +135,7 @@
 
   .evo__horn { margin-left: calc(var(--u) * -235); }
   .evo__title { font-size: 26px; }
-  .evo__sub { top: calc(var(--u) * 160 + 14px); font-size: 12px; white-space: normal; width: 90vw; }
+  .evo__sub { top: calc(var(--u) * 160 + 14px); font-size: var(--text); white-space: normal; width: 90vw; }
   .evo__pct { font-size: 15px; top: calc(var(--u) * 961 + 6px); }
 
   /* ---------- 7. Как рог меняет жизнь ---------- */
@@ -153,7 +155,7 @@
 
   .path__ogham { width: 50vw; margin: 0 auto; }
   .path__title { margin-top: 18px; font-size: 18px; }
-  .path__sub { margin-top: 8px; font-size: 13px; white-space: normal; }
+  .path__sub { margin-top: 8px; font-size: var(--text); white-space: normal; }
 
   .path { position: relative; }
 
@@ -181,15 +183,15 @@
   .stage--2 .stage__scales { align-items: flex-start; }
 
   .stage__num { height: 26px; margin: 0; }
-  .stage__when { font-size: 11px; }
+  .stage__when { font-size: var(--text); }
   .stage__title { font-size: 17px; }
-  .stage__text { font-size: 14px; }
+  .stage__text { font-size: var(--text); }
   .stage__scales { gap: 6px; padding-top: 6px; }
   .scale { gap: 12px; }
-  .scale__name { width: 120px; font-size: 11px; }
+  .scale__name { width: 160px; font-size: var(--text); }
   .scale__bars { gap: 5px; }
   .scale__bars span { width: 2px; height: 16px; }
-  .stage__note { font-size: 13px; }
+  .stage__note { font-size: var(--text); }
 
   /* ---------- 8. Вопросы и ответы ---------- */
   .faq {
@@ -197,15 +199,15 @@
     padding: 56px 5vw;
   }
 
-  .faq__label { font-size: 13px; }
+  .faq__label { font-size: var(--text); }
   .faq__title { width: 70vw; margin-top: 16px; }
   .faq__list { width: 100%; margin-top: 28px; }
   .faq__item { padding: 16px 0; }
   .faq__q { gap: 12px; }
   .faq__num { width: 34px; font-size: 18px; }
-  .faq__question { font-size: 14px; }
-  .faq__sign { width: 18px; font-size: 16px; }
-  .faq__a > p { width: auto; padding-left: 46px; font-size: 13px; }
+  .faq__question { font-size: var(--text); }
+  .faq__sign { width: 18px; font-size: var(--text); }
+  .faq__a > p { width: auto; padding-left: 46px; font-size: var(--text); }
   .faq__item.is-open .faq__a > p { padding-top: 10px; }
 
   /* ---------- Футер ---------- */
@@ -221,7 +223,7 @@
 
   .footer p {
     position: static;
-    font-size: 12px;
+    font-size: var(--text);
     white-space: normal;
   }
 
