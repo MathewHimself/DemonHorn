@@ -228,9 +228,10 @@ button {
 }
 
 /* ---------- 4. Обмен гнева ---------- */
+/* Макет 387:186: 1920×958, вопрос, камень, змея и вкладки — по одной оси, по центру */
 .exchange {
   position: relative;
-  height: calc(var(--u) * 1080);
+  height: calc(var(--u) * 958);
 }
 
 .exchange__q {
@@ -238,7 +239,7 @@ button {
   left: 50%;
   top: calc(var(--u) * 78);
   translate: -50% 0;
-  font-size: calc(var(--u) * 45);
+  font-size: calc(var(--u) * 40);
   line-height: 1.21;
   white-space: nowrap;
 }
@@ -251,10 +252,10 @@ button {
 
 .exchange__stone {
   position: absolute;
-  left: calc(var(--u) * 612);
-  top: calc(var(--u) * 181);
-  width: calc(var(--u) * 695);
-  height: calc(var(--u) * 695);
+  left: calc(50% - var(--u) * 286);
+  top: calc(var(--u) * 172);
+  width: calc(var(--u) * 572);
+  height: calc(var(--u) * 572);
   object-fit: contain;
   opacity: 0;
 }
@@ -271,38 +272,34 @@ button {
   mix-blend-mode: multiply; /* видео на белом: белое растворяется в фоне */
   pointer-events: none;
   position: absolute;
-  left: calc(var(--u) * 639);
-  top: calc(var(--u) * 166);
-  width: calc(var(--u) * 747);
-  height: calc(var(--u) * 747);
-}
-
-.exchange__tabs {
-  position: absolute;
-  left: calc(50% + var(--u) * 0.44);
-  top: calc(var(--u) * 983.5);
-  translate: -50% -50%;
-  display: flex;
-  align-items: center;
-  gap: calc(var(--u) * 45.97);
-  white-space: nowrap;
-}
-
-.exchange__tab {
-  font-size: calc(var(--u) * 43.05);
-  line-height: 1.21;
-  color: var(--grey-1);
+  left: calc(50% - var(--u) * 307.5);
+  top: calc(var(--u) * 159);
+  width: calc(var(--u) * 615);
+  height: calc(var(--u) * 615);
 }
 
 .exchange__art.is-snake .exchange__snake { opacity: 1; transform: scale(1); }
 
-.exchange__tab:hover { color: var(--ink); }
-
-.exchange__tab[aria-selected="true"] {
-  font-weight: 600;
-  font-size: calc(var(--u) * 50.35);
-  color: var(--ink);
+.exchange__tabs {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 849);
+  translate: -50% 0;
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 46);
+  white-space: nowrap;
 }
+
+/* Активная вкладка отличается только цветом — ширина ряда не прыгает */
+.exchange__tab {
+  font-size: calc(var(--u) * 40);
+  line-height: 1.21;
+  color: var(--grey-1);
+}
+
+.exchange__tab:hover,
+.exchange__tab[aria-selected="true"] { color: var(--ink); }
 
 /* ---------- 5. Гейсы ---------- */
 .geis {

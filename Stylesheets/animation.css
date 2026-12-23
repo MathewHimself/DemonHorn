@@ -27,7 +27,7 @@
 /* Каменные рельефы меняются мягко */
 .exchange__stone { transition: opacity 0.5s ease, transform 0.5s ease; transform: scale(0.97); }
 .exchange__stone.is-active { transform: scale(1); }
-.exchange__tab { transition: color 0.2s ease, font-size 0.25s ease; }
+.exchange__tab { transition: color 0.2s ease; }
 .exchange__snake { transition: opacity 0.4s ease, transform 0.4s ease; }
 
 /* Рельефы парят вверх-вниз */

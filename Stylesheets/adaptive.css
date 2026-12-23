@@ -96,7 +96,6 @@
   }
 
   .exchange__tab { font-size: 17px; }
-  .exchange__tab[aria-selected="true"] { font-size: 19px; }
 
   /* ---------- 5. Гейсы: стелы листаются вбок ---------- */
   .geis {
