@@ -71,7 +71,6 @@ button {
 }
 
 /* Огам-разделитель (Group 8 в макете) */
-.hero__ogham,
 .path__ogham {
   position: absolute;
   left: 50%;
@@ -86,8 +85,6 @@ button {
   height: calc(var(--u) * 1080);
   overflow: hidden;
 }
-
-.hero__ogham { top: calc(var(--u) * 125.7); }
 
 .hero__touch,
 .hero__motto {
