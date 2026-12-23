@@ -302,102 +302,105 @@ button {
 .exchange__tab[aria-selected="true"] { color: var(--ink); }
 
 /* ---------- 5. Гейсы ---------- */
-.geis {
+/* Макет 396:65 (1920×1390) целиком на одном экране: сцена прилипает,
+   внутри своя единица — по меньшей из ширины и высоты окна.
+   Прокрутка длинной секции листает шесть камней. */
+.geis { position: relative; }
+
+.geis__scroll {
   position: relative;
-  padding: calc(var(--u) * 400) 0 calc(var(--u) * 260);
+  height: 600vh;
+}
+
+.geis__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.geis__frame {
+  --u: min(100vw / 1920, 100vh / 1390);
+  position: relative;
+  width: calc(var(--u) * 1920);
+  height: calc(var(--u) * 1390);
 }
 
 .geis__ornament {
   position: absolute;
-  width: calc(var(--u) * 699);
-  height: calc(var(--u) * 149);
+  left: 50%;
+  translate: -50% 0;
+  width: calc(var(--u) * 570);
+  height: calc(var(--u) * 122);
 }
 
-.geis__ornament--top { left: calc(var(--u) * 622); top: calc(var(--u) * 1); }
-.geis__ornament--bottom { left: calc(var(--u) * 611); bottom: calc(var(--u) * 60); }
+.geis__ornament--top { top: 0; }
+.geis__ornament--bottom { top: calc(var(--u) * 1215); margin-left: calc(var(--u) * -13); }
 
-.geis__title,
-.geis__lead,
 .geis__hint {
   position: absolute;
   left: 50%;
+  top: calc(var(--u) * 192);
   translate: -50% 0;
-  text-align: center;
-}
-
-.geis__title {
-  top: calc(var(--u) * 196);
-  font-weight: 300;
-  font-size: calc(var(--u) * 30);
-  line-height: 1.21;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.geis__lead {
-  top: calc(var(--u) * 250);
-  width: calc(var(--u) * 900);
-  font-weight: 300;
-  font-size: var(--text);
-  line-height: calc(30 / 22);
-  color: var(--grey-2);
-}
-
-.geis__hint {
-  top: calc(var(--u) * 332);
-  font-size: var(--text);
-  line-height: 1.21;
+  font-size: calc(var(--u) * 24);
+  line-height: 1.25;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--red);
 }
 
-/* Камни по прокрутке: секция длинная, сцена прилипает к экрану,
-   на ней один камень за раз; огам на нём прорисовывается снизу вверх */
-.geis__scroll {
-  position: relative;
-  height: 500vh;
-}
-
-.geis__stage {
-  position: sticky;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-}
-
 .geis__list {
-  position: relative;
+  position: absolute;
+  left: calc(50% - var(--u) * 190);
+  top: calc(var(--u) * 310);
   width: calc(var(--u) * 380);
   height: calc(var(--u) * 820);
+  perspective: calc(var(--u) * 1600);
 }
 
+/* Смена камня: старый опрокидывается назад и уходит вверх,
+   новый поднимается снизу, открываясь от основания */
 .geis__item {
   position: absolute;
   inset: 0;
   opacity: 0;
-  translate: 0 calc(var(--u) * 80);
+  transform-origin: 50% 100%;
+  transform: translateY(18%) rotateX(-32deg) scale(0.92);
+  clip-path: inset(100% 0 0 0 round calc(var(--u) * 190) calc(var(--u) * 190) 0 0);
+  filter: blur(calc(var(--u) * 8));
   pointer-events: none;
 }
 
-.geis__item.is-past { translate: 0 calc(var(--u) * -80); }
-.geis__item.is-current { opacity: 1; translate: 0 0; pointer-events: auto; }
+.geis__item.is-past {
+  transform-origin: 50% 0;
+  transform: translateY(-16%) rotateX(38deg) scale(0.9);
+  clip-path: inset(0 0 100% 0 round calc(var(--u) * 190) calc(var(--u) * 190) 0 0);
+}
 
-/* Счётчик справа: I–VI, текущий красный */
+.geis__item.is-current {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0 round calc(var(--u) * 190) calc(var(--u) * 190) 0 0);
+  filter: none;
+  pointer-events: auto;
+}
+
+/* Счётчик справа: I–VI через 56 px, текущий красный */
 .geis__dots {
   position: absolute;
-  right: calc(var(--u) * 260);
-  top: 50%;
+  left: calc(50% + var(--u) * 679);
+  top: calc(50% + var(--u) * 24.5);
   translate: 0 -50%;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 14);
-  font-size: var(--text);
+  gap: calc(var(--u) * 14.3);
+  font-size: calc(var(--u) * 33.33);
+  line-height: 1.25;
   letter-spacing: 0.08em;
-  color: var(--grey-3);
+  color: #B3B3B3;
 }
 
 .geis__dots .is-current { color: var(--red); }
@@ -426,8 +429,11 @@ button {
 .stele__num {
   flex: none;
   width: calc(var(--u) * 260);
-  height: calc(var(--u) * 78);
-  fill: var(--grey-2);
+  height: calc(var(--u) * 78.5);
+  font-size: calc(var(--u) * 60);
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: var(--red);
 }
 
 /* --draw (0…1) задаёт скрипт: огам открывается снизу вверх */
@@ -519,7 +525,7 @@ button {
 
 .stele:hover .stele__num,
 .stele:focus-visible .stele__num,
-.stele.is-broken .stele__num { fill: var(--red); }
+.stele.is-broken .stele__num { color: var(--red); }
 
 .stele:hover .stele__ogham,
 .stele:focus-visible .stele__ogham,

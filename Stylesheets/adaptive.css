@@ -97,34 +97,13 @@
 
   .exchange__tab { font-size: 17px; }
 
-  /* ---------- 5. Гейсы: стелы листаются вбок ---------- */
-  .geis {
-    height: auto;
-    padding: 40px 0 48px;
+  /* ---------- 5. Гейсы: та же сцена, камень крупнее, счётчик у правого края ---------- */
+  .geis__frame {
+    --u: min(100vw / 700, 100vh / 1390);
+    width: 100vw;
   }
 
-  .geis__ornament,
-  .geis__title,
-  .geis__lead,
-  .geis__hint,
-  .geis__list {
-    position: relative;
-    left: auto;
-    top: auto;
-    translate: none;
-  }
-
-  .geis__ornament { width: 70vw; height: auto; margin: 0 auto; }
-  .geis__title { margin-top: 28px; font-size: 18px; }
-  .geis__lead { width: auto; margin: 10px 5vw 0; font-size: var(--text); }
-  .geis__hint { margin-top: 12px; font-size: var(--text); white-space: normal; }
-  .geis__hint::before { content: ""; }
-
-  /* Гейсы: та же сцена с камнем, камень по ширине экрана */
-  .geis { padding: 40px 0 48px; }
-  .geis__ornament--bottom { bottom: auto; }
-  .geis__list { --u: calc(min(72vw, 34vh) / 380); }
-  .geis__dots { right: 3vw; gap: 8px; font-size: 13px; }
+  .geis__dots { left: auto; right: 4vw; }
 
   /* ---------- 6. Эволюция: рог крупнее, текст читаемый ---------- */
   .evo {
