@@ -15,15 +15,6 @@
   100% { transform: translate(0, 0) rotate(0); }
 }
 
-/* Огам FERG прочерчивается, когда экран доходит до блока */
-.concept__ogham path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.9s cubic-bezier(0.6, 0, 0.3, 1);
-}
-
-.concept__ogham.is-visible path { stroke-dashoffset: 0; }
-
 /* Каменные рельефы меняются мягко */
 .exchange__stone { transition: opacity 0.5s ease, transform 0.5s ease; transform: scale(0.97); }
 .exchange__stone.is-active { transform: scale(1); }
@@ -97,7 +88,6 @@
 /* Уважаем системную настройку «уменьшить движение» */
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; translate: none; }
-  .concept__ogham path,
   .stele__crack path { stroke-dashoffset: 0; }
   .stele__ogham { clip-path: none; }
 

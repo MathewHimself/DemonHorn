@@ -25,10 +25,9 @@
 
   .hero__title { width: calc(var(--u) * 800); top: calc(var(--u) * 762); }
 
-  /* ---------- 2. Огам ---------- */
-  .concept { height: 70vw; }
-  .concept__ogham { width: 88vw; height: calc(88vw * 80 / 890); top: 42%; }
-  .concept__motto { left: 50%; top: 62%; font-size: var(--text); }
+  /* ---------- 2. Ритуал ---------- */
+  .ritual { height: auto; padding: 24px 0; }
+  .ritual__video { width: 100vw; height: 100vw; }
 
   /* ---------- 3. Как пользоваться ---------- */
   .howto {

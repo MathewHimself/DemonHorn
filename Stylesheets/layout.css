@@ -90,8 +90,7 @@ button {
 .hero__ogham { top: calc(var(--u) * 125.7); }
 
 .hero__touch,
-.hero__motto,
-.concept__motto {
+.hero__motto {
   position: absolute;
   translate: -50% 0;
   font-family: var(--font-label);
@@ -148,29 +147,18 @@ button {
   top: calc(var(--u) * 959);
 }
 
-/* ---------- 2. Концепция: огам FERG ---------- */
-.concept {
+/* ---------- 2. Ритуал: зацикленное видео на белом ---------- */
+.ritual {
   position: relative;
   height: calc(var(--u) * 1080);
+  display: grid;
+  place-items: center;
 }
 
-.concept__ogham {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: calc(var(--u) * 890);
-  height: calc(var(--u) * 80);
-  overflow: visible;
-  fill: none;
-  stroke: #B3B3B3;
-  stroke-width: 5.89;
-  stroke-linecap: square;
-}
-
-.concept__motto {
-  left: calc(50% - var(--u) * 25.5);
-  top: calc(var(--u) * 644);
+.ritual__video {
+  width: calc(var(--u) * 940);
+  height: calc(var(--u) * 940);
+  mix-blend-mode: multiply; /* почти белый фон ролика растворяется в белом странице */
 }
 
 /* ---------- 3. Как пользоваться ---------- */

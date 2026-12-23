@@ -4,7 +4,7 @@
   const clamp01 = (n) => Math.min(1, Math.max(0, n));
 
   // ---------- Появление при прокрутке ----------
-  const revealTargets = [...document.querySelectorAll('.reveal, .concept__ogham')];
+  const revealTargets = [...document.querySelectorAll('.reveal')];
   const onReveal = (el) => {
     el.classList.add('is-visible');
     // шкалы стадии зажигаются, когда стадия появилась
@@ -14,8 +14,8 @@
     });
   };
 
-  // У огама FERG длина каждой черты = 1, чтобы прочерчивать её через dashoffset
-  document.querySelectorAll('.concept__ogham path, .stele__crack path')
+  // У трещины на камне гейса длина черты = 1, чтобы прочерчивать её через dashoffset
+  document.querySelectorAll('.stele__crack path')
     .forEach((p) => p.setAttribute('pathLength', '1'));
 
   if ('IntersectionObserver' in window && !reduce) {
@@ -29,6 +29,21 @@
     revealTargets.forEach((el) => io.observe(el));
   } else {
     revealTargets.forEach(onReveal);
+  }
+
+  // ---------- 2. Ритуал: ролик играет, только пока виден ----------
+  const ritual = document.querySelector('.ritual__video');
+  if (ritual) {
+    if (reduce) {
+      ritual.removeAttribute('autoplay');
+      ritual.pause();
+    } else if ('IntersectionObserver' in window) {
+      const watchRitual = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) ritual.play().catch(() => {});
+        else ritual.pause();
+      }, { threshold: 0.15 });
+      watchRitual.observe(ritual);
+    }
   }
 
   // ---------- 1. Касание рога ----------
