@@ -304,7 +304,7 @@ button {
 /* ---------- 5. Гейсы ---------- */
 .geis {
   position: relative;
-  height: calc(var(--u) * 1439);
+  padding: calc(var(--u) * 400) 0 calc(var(--u) * 260);
 }
 
 .geis__ornament {
@@ -314,7 +314,7 @@ button {
 }
 
 .geis__ornament--top { left: calc(var(--u) * 622); top: calc(var(--u) * 1); }
-.geis__ornament--bottom { left: calc(var(--u) * 611); top: calc(var(--u) * 1230); }
+.geis__ornament--bottom { left: calc(var(--u) * 611); bottom: calc(var(--u) * 60); }
 
 .geis__title,
 .geis__lead,
@@ -353,78 +353,123 @@ button {
   color: var(--red);
 }
 
-.geis__list {
-  position: absolute;
-  left: calc(var(--u) * 340);
-  top: calc(var(--u) * 400);
-  width: calc(var(--u) * 1240);
-  border-bottom: 1px solid var(--grey-3);
+/* Камни по прокрутке: секция длинная, сцена прилипает к экрану,
+   на ней один камень за раз; огам на нём прорисовывается снизу вверх */
+.geis__scroll {
+  position: relative;
+  height: 500vh;
 }
 
-/* Гейс — строка списка: номер, огам, запрет, справа «что будет».
-   При «нарушении» строка темнеет, огам краснеет, запрет перечёркивается,
-   вместо вопроса проступает последствие. */
+.geis__stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.geis__list {
+  position: relative;
+  width: calc(var(--u) * 380);
+  height: calc(var(--u) * 820);
+}
+
+.geis__item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  translate: 0 calc(var(--u) * 80);
+  pointer-events: none;
+}
+
+.geis__item.is-past { translate: 0 calc(var(--u) * -80); }
+.geis__item.is-current { opacity: 1; translate: 0 0; pointer-events: auto; }
+
+/* Счётчик справа: I–VI, текущий красный */
+.geis__dots {
+  position: absolute;
+  right: calc(var(--u) * 260);
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 14);
+  font-size: var(--text);
+  letter-spacing: 0.08em;
+  color: var(--grey-3);
+}
+
+.geis__dots .is-current { color: var(--red); }
+
+/* Стела: камень с аркой, номер, огам, запрет; при «нарушении» темнеет и трескается */
 .stele {
   position: relative;
-  display: grid;
-  grid-template-columns: calc(var(--u) * 120) calc(var(--u) * 28) 1fr calc(var(--u) * 440);
-  grid-template-areas: "num ogham rule side";
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  column-gap: calc(var(--u) * 40);
+  gap: calc(var(--u) * 26);
   width: 100%;
-  min-height: calc(var(--u) * 132);
-  padding: calc(var(--u) * 18) calc(var(--u) * 32);
+  height: 100%;
+  padding: calc(var(--u) * 64) calc(var(--u) * 32) calc(var(--u) * 40);
   overflow: hidden;
-  border-top: 1px solid var(--grey-3);
-  background: transparent;
+  border-radius: calc(var(--u) * 190) calc(var(--u) * 190) calc(var(--u) * 4) calc(var(--u) * 4);
+  background: var(--stone);
   color: var(--ink);
-  text-align: left;
+  text-align: center;
   cursor: crosshair;
   -webkit-tap-highlight-color: transparent;
 }
 
+.stele__side { display: contents; }
+
 .stele__num {
-  grid-area: num;
-  width: calc(var(--u) * 120);
-  height: calc(var(--u) * 36);
+  flex: none;
+  width: calc(var(--u) * 260);
+  height: calc(var(--u) * 78);
   fill: var(--grey-2);
 }
 
+/* --draw (0…1) задаёт скрипт: огам открывается снизу вверх */
 .stele__ogham {
-  grid-area: ogham;
-  width: calc(var(--u) * 28);
-  height: auto;
+  flex: none;
+  width: calc(var(--u) * 80);
   fill: none;
   stroke: var(--ink);
   stroke-width: 2;
   stroke-linecap: square;
+  clip-path: inset(calc((1 - var(--draw, 1)) * 100%) 0 0 0);
 }
 
+.stele__ogham--1 { height: calc(var(--u) * 339); }
+.stele__ogham--2 { height: calc(var(--u) * 277); }
+.stele__ogham--3 { height: calc(var(--u) * 293); }
+.stele__ogham--4 { height: calc(var(--u) * 242); }
+.stele__ogham--5 { height: calc(var(--u) * 262); }
+.stele__ogham--6 { height: calc(var(--u) * 227); }
+
 .stele__rule {
-  grid-area: rule;
-  font-size: var(--text);
-  line-height: calc(26 / 20);
+  width: calc(var(--u) * 316);
+  font-size: calc(var(--u) * 26);
+  line-height: 1.3;
   text-transform: uppercase;
   text-decoration: line-through;
   text-decoration-color: transparent;
 }
 
-.stele__spacer,
-.stele__line,
-.stele__crack,
-.stele__label-broken { display: none; }
+.stele__spacer { flex: 1 0 0; min-height: 1px; }
 
-/* Вопрос и последствие лежат в одной ячейке и сменяют друг друга */
-.stele__side {
-  grid-area: side;
-  display: grid;
-  align-items: center;
+.stele__line {
+  flex: none;
+  width: calc(var(--u) * 40);
+  height: 1px;
+  background: var(--grey-3);
 }
 
-.stele__label,
-.stele__cons { grid-area: 1 / 1; }
-
 .stele__label {
+  position: relative;
+  display: grid;
+  width: calc(var(--u) * 316);
   font-size: var(--text);
   line-height: 1.21;
   letter-spacing: 0.08em;
@@ -432,11 +477,32 @@ button {
   color: var(--grey-3);
 }
 
+.stele__label > span { grid-area: 1 / 1; }
+/* на большом камне вместо «гейс нарушен» внизу проступает само последствие */
+.stele__label-broken { display: none; }
+
+/* последствие проступает поверх нижней части камня */
 .stele__cons {
+  position: absolute;
+  left: calc(var(--u) * 32);
+  right: calc(var(--u) * 32);
+  bottom: calc(var(--u) * 40);
   font-weight: 300;
   font-size: var(--text);
-  line-height: calc(26 / 20);
+  line-height: 1.35;
   color: var(--bg);
+  opacity: 0;
+}
+
+.stele__crack {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--u) * 380);
+  height: calc(var(--u) * 330);
+  fill: none;
+  stroke: var(--red);
+  pointer-events: none;
   opacity: 0;
 }
 
@@ -472,7 +538,10 @@ button {
 
 .stele:hover .stele__label,
 .stele:focus-visible .stele__label,
-.stele.is-broken .stele__label { opacity: 0; }
+.stele.is-broken .stele__label,
+.stele:hover .stele__line,
+.stele:focus-visible .stele__line,
+.stele.is-broken .stele__line { opacity: 0; }
 
 .stele:hover .stele__label-broken,
 .stele:focus-visible .stele__label-broken,

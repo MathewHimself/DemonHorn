@@ -238,6 +238,46 @@
     });
   });
 
+  // ---------- 5б. Камни по прокрутке: один гейс на экране ----------
+  // Прогресс по длинной секции делится на шесть отрезков. В своём отрезке
+  // огам текущего камня открывается снизу вверх (--draw от 0 до 1),
+  // затем камень уходит вверх и поднимается следующий.
+  const geisScroll = document.querySelector('.geis__scroll');
+  if (geisScroll) {
+    const items = [...geisScroll.querySelectorAll('.geis__item')];
+    const dots = [...geisScroll.querySelectorAll('.geis__dots li')];
+    const oghams = items.map((li) => li.querySelector('.stele__ogham'));
+    let current = -1;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = geisScroll.getBoundingClientRect();
+      const total = Math.max(1, r.height - window.innerHeight);
+      const p = Math.min(Math.max(-r.top / total, 0), 0.9999);
+      const f = p * items.length;
+      const i = Math.floor(f);
+      const draw = reduce ? 1 : Math.min(Math.max((f - i) / 0.6, 0), 1);
+      if (i !== current) {
+        items.forEach((li, k) => {
+          li.classList.toggle('is-current', k === i);
+          li.classList.toggle('is-past', k < i);
+          if (k !== i) {
+            const st = li.querySelector('.stele');
+            st.classList.remove('is-broken');
+            st.setAttribute('aria-pressed', 'false');
+          }
+        });
+        dots.forEach((d, k) => d.classList.toggle('is-current', k === i));
+        current = i;
+      }
+      oghams.forEach((o, k) => o.style.setProperty('--draw', k < i ? 1 : k > i ? 0 : draw));
+    };
+    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+  }
+
   // ---------- Видео, которое крутится прокруткой ----------
   // Кадр видео = прогресс прокрутки. Перематываем, только когда прошлая
   // перемотка закончилась, иначе браузер копит очередь и дёргается.
