@@ -120,16 +120,31 @@
   .geis__hint { margin-top: 12px; font-size: var(--text); white-space: normal; }
   .geis__hint::before { content: "нажмите или "; }
 
+  /* Гейсы — вертикальный список: номер и огам слева, запрет и последствие справа */
   .geis__list {
-    --u: calc(100vw / 700);
-    margin: 28px 0;
-    padding: 30px 5vw;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    width: auto;
+    margin: 28px 5vw 0;
   }
 
-  .geis__item { flex: none; scroll-snap-align: center; }
+  .stele {
+    grid-template-columns: 56px 18px 1fr;
+    grid-template-areas:
+      "num ogham rule"
+      "num ogham side";
+    column-gap: 14px;
+    row-gap: 8px;
+    align-items: start;
+    min-height: 0;
+    padding: 18px 12px;
+  }
+
+  .stele__num { width: 56px; height: 17px; margin-top: 3px; }
+  .stele__ogham { width: 18px; }
+  .stele__side { align-items: start; }
+  /* на телефоне последствие раскрывается по нажатию, как в FAQ, и не держит место */
+  .stele__cons { display: none; }
+  .stele.is-broken .stele__cons { display: block; }
+  .stele.is-broken .stele__label { display: none; }
 
   /* ---------- 6. Эволюция: рог крупнее, текст читаемый ---------- */
   .evo {

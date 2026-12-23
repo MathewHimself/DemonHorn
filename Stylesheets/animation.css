@@ -56,7 +56,7 @@
 .stele__ogham { transition: stroke 0.3s ease; }
 .stele__rule { transition: color 0.3s ease, text-decoration-color 0.3s ease; }
 .stele__line { transition: background-color 0.3s ease; }
-.stele__label > span { transition: opacity 0.3s ease; }
+.stele__label { transition: opacity 0.3s ease; }
 .stele__cons { transition: opacity 0.4s ease 0.1s; }
 .stele__crack path {
   stroke-dasharray: 1;

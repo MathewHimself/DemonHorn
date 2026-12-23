@@ -355,57 +355,53 @@ button {
 
 .geis__list {
   position: absolute;
-  left: calc(var(--u) * 105);
+  left: calc(var(--u) * 340);
   top: calc(var(--u) * 400);
-  display: flex;
-  align-items: flex-end;
-  gap: calc(var(--u) * 30);
+  width: calc(var(--u) * 1240);
+  border-bottom: 1px solid var(--grey-3);
 }
 
-/* Стела: камень с аркой, номер, огам, запрет; при «нарушении» темнеет и трескается */
+/* Гейс — строка списка: номер, огам, запрет, справа «что будет».
+   При «нарушении» строка темнеет, огам краснеет, запрет перечёркивается,
+   вместо вопроса проступает последствие. */
 .stele {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 120) calc(var(--u) * 28) 1fr calc(var(--u) * 440);
+  grid-template-areas: "num ogham rule side";
   align-items: center;
-  gap: calc(var(--u) * 20);
-  width: calc(var(--u) * 260);
-  height: calc(var(--u) * 760);
-  padding: calc(var(--u) * 56) calc(var(--u) * 24) calc(var(--u) * 34);
+  column-gap: calc(var(--u) * 40);
+  width: 100%;
+  min-height: calc(var(--u) * 132);
+  padding: calc(var(--u) * 18) calc(var(--u) * 32);
   overflow: hidden;
-  border-radius: calc(var(--u) * 130) calc(var(--u) * 130) calc(var(--u) * 4) calc(var(--u) * 4);
-  background: var(--stone);
+  border-top: 1px solid var(--grey-3);
+  background: transparent;
   color: var(--ink);
-  text-align: center;
+  text-align: left;
   cursor: crosshair;
   -webkit-tap-highlight-color: transparent;
 }
 
 .stele__num {
-  flex: none;
-  width: calc(var(--u) * 212);
-  height: calc(var(--u) * 64);
+  grid-area: num;
+  width: calc(var(--u) * 120);
+  height: calc(var(--u) * 36);
   fill: var(--grey-2);
 }
 
 .stele__ogham {
-  flex: none;
-  width: calc(var(--u) * 44);
+  grid-area: ogham;
+  width: calc(var(--u) * 28);
+  height: auto;
   fill: none;
   stroke: var(--ink);
   stroke-width: 2;
   stroke-linecap: square;
 }
 
-.stele__ogham--1 { height: calc(var(--u) * 154); }
-.stele__ogham--2 { height: calc(var(--u) * 126); }
-.stele__ogham--3 { height: calc(var(--u) * 133); }
-.stele__ogham--4 { height: calc(var(--u) * 110); }
-.stele__ogham--5 { height: calc(var(--u) * 119); }
-.stele__ogham--6 { height: calc(var(--u) * 103); }
-
 .stele__rule {
-  width: calc(var(--u) * 212);
+  grid-area: rule;
   font-size: var(--text);
   line-height: calc(26 / 20);
   text-transform: uppercase;
@@ -413,19 +409,22 @@ button {
   text-decoration-color: transparent;
 }
 
-.stele__spacer { flex: 1 0 0; min-height: 1px; }
+.stele__spacer,
+.stele__line,
+.stele__crack,
+.stele__label-broken { display: none; }
 
-.stele__line {
-  flex: none;
-  width: calc(var(--u) * 40);
-  height: 1px;
-  background: var(--grey-3);
+/* Вопрос и последствие лежат в одной ячейке и сменяют друг друга */
+.stele__side {
+  grid-area: side;
+  display: grid;
+  align-items: center;
 }
 
+.stele__label,
+.stele__cons { grid-area: 1 / 1; }
+
 .stele__label {
-  position: relative;
-  display: grid;
-  width: calc(var(--u) * 212);
   font-size: var(--text);
   line-height: 1.21;
   letter-spacing: 0.08em;
@@ -433,28 +432,11 @@ button {
   color: var(--grey-3);
 }
 
-.stele__label > span { grid-area: 1 / 1; }
-.stele__label-broken { opacity: 0; color: var(--red); }
-
 .stele__cons {
-  width: calc(var(--u) * 212);
-  height: calc(var(--u) * 148);
   font-weight: 300;
   font-size: var(--text);
-  line-height: calc(24 / 18);
+  line-height: calc(26 / 20);
   color: var(--bg);
-  opacity: 0;
-}
-
-.stele__crack {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(var(--u) * 260);
-  height: calc(var(--u) * 230);
-  fill: none;
-  stroke: var(--red);
-  pointer-events: none;
   opacity: 0;
 }
 
@@ -466,7 +448,6 @@ button {
 .stele:focus-visible,
 .stele.is-broken {
   background: var(--night);
-  box-shadow: 0 0 calc(var(--u) * 60) rgba(235, 11, 11, 0.35);
   outline: none;
 }
 
@@ -489,9 +470,9 @@ button {
 .stele:focus-visible .stele__line,
 .stele.is-broken .stele__line { background: var(--red); }
 
-.stele:hover .stele__label-calm,
-.stele:focus-visible .stele__label-calm,
-.stele.is-broken .stele__label-calm { opacity: 0; }
+.stele:hover .stele__label,
+.stele:focus-visible .stele__label,
+.stele.is-broken .stele__label { opacity: 0; }
 
 .stele:hover .stele__label-broken,
 .stele:focus-visible .stele__label-broken,

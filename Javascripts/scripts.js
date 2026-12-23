@@ -229,7 +229,10 @@
       const broken = stele.classList.toggle('is-broken');
       stele.setAttribute('aria-pressed', String(broken));
     });
-    stele.addEventListener('mouseleave', () => {
+    // мышь ушла — гейс снова цел; на касании «уход» приходит сразу после
+    // нажатия, поэтому сбрасываем только для мыши
+    stele.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
       stele.classList.remove('is-broken');
       stele.setAttribute('aria-pressed', 'false');
     });
