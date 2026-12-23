@@ -126,12 +126,30 @@
     clearTimeout(safety);
     art.classList.remove('is-snake');
     art.classList.add('is-ready');
+    scheduleAuto();
+  };
+
+  // Автопереключение: камень держится DWELL мс, потом следующая вкладка.
+  // Идёт, только пока блок на экране и курсор не над камнем или вкладками;
+  // клик по вкладке просто перезапускает отсчёт с выбранного камня.
+  const DWELL = 3500;
+  let autoTimer = 0;
+  let inView = false;
+  let hovered = false;
+  const scheduleAuto = () => {
+    clearTimeout(autoTimer);
+    if (reduce || !inView || hovered || !art?.classList.contains('is-ready')) return;
+    autoTimer = setTimeout(() => {
+      const cur = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      select(tabs[(cur + 1) % tabs.length]);
+    }, DWELL);
   };
 
   const playLoader = () => {
     if (!art || !snake) return;
     const id = ++playId;
     clearTimeout(safety);
+    clearTimeout(autoTimer); // клик посреди показа — старый отсчёт больше не нужен
     art.classList.remove('is-ready');
     if (reduce) { showStone(id); return; }
 
@@ -179,6 +197,21 @@
     if (focus) tab.focus();
     if (changed) playLoader();
   };
+  const exchange = document.querySelector('.exchange');
+  if (exchange && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) scheduleAuto(); else clearTimeout(autoTimer);
+    }, { threshold: 0.5 });
+    seen.observe(exchange);
+  }
+  // пауза, пока человек разглядывает камень или целится во вкладку
+  [art, document.querySelector('.exchange__tabs')].forEach((zone) => {
+    if (!zone) return;
+    zone.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; clearTimeout(autoTimer); } });
+    zone.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovered = false; scheduleAuto(); } });
+  });
+
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => select(tab));
     tab.addEventListener('keydown', (e) => {
