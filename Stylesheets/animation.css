@@ -22,10 +22,10 @@
 .exchange__snake { transition: opacity 0.4s ease, transform 0.4s ease; }
 
 /* Рельефы парят вверх-вниз */
-.exchange__stone { animation: stone-float 2.6s ease-in-out infinite alternate; }
+.exchange__stone { animation: stone-float 1s ease-in-out infinite alternate; }
 
 /* Касание камня — та же лёгкая дрожь, что у рога; парение при этом не сбивается */
-.exchange__stone.is-touched { animation: stone-float 2.6s ease-in-out infinite alternate, stone-take 1.4s ease-out; }
+.exchange__stone.is-touched { animation: stone-float 1s ease-in-out infinite alternate, stone-take 1.4s ease-out; }
 
 @keyframes stone-take {
   0%   { transform: translate(0, 0) rotate(0) scale(1); }
