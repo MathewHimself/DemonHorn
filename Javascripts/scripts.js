@@ -267,12 +267,23 @@
             st.setAttribute('aria-pressed', 'false');
           }
         });
-        dots.forEach((d, k) => d.classList.toggle('is-current', k === i));
+        dots.forEach((d, k) => {
+          d.classList.toggle('is-current', k === i);
+          d.querySelector('.geis__dot')?.setAttribute('aria-current', k === i ? 'step' : 'false');
+        });
         current = i;
       }
       oghams.forEach((o, k) => o.style.setProperty('--draw', k < i ? 1 : k > i ? 0 : draw));
     };
     const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    // Клик по номеру — плавная прокрутка к его камню (к месту, где огам уже прорисован)
+    dots.forEach((d, k) => {
+      d.querySelector('.geis__dot')?.addEventListener('click', () => {
+        const total = Math.max(1, geisScroll.offsetHeight - window.innerHeight);
+        const top = geisScroll.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top + total * ((k + 0.7) / items.length), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
     update();

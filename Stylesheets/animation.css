@@ -65,7 +65,7 @@
     filter 0.7s ease;
 }
 .geis__item.is-current { transition-delay: 0.04s; } /* новый камень чуть позже старого */
-.geis__dots li { transition: color 0.3s ease; }
+.geis__dots li, .geis__dot { transition: color 0.3s ease; }
 .stele__cons { transition: opacity 0.4s ease 0.1s; }
 .stele__crack path {
   stroke-dasharray: 1;

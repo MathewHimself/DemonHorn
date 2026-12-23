@@ -405,6 +405,17 @@ button {
 
 .geis__dots .is-current { color: var(--red); }
 
+/* Номера кликабельны: прокрутка к своему камню */
+.geis__dot {
+  display: block;
+  padding: 0 calc(var(--u) * 12);
+  margin: 0 calc(var(--u) * -12);
+  letter-spacing: inherit;
+}
+
+.geis__dots li:not(.is-current) .geis__dot:hover { color: var(--ink); }
+.geis__dots .is-current .geis__dot { cursor: default; }
+
 /* Стела: камень с аркой, номер, огам, запрет; при «нарушении» темнеет и трескается */
 .stele {
   position: relative;
