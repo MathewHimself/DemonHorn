@@ -123,6 +123,7 @@
 
   const showStone = (id) => {
     if (id !== playId) return; // уже нажали другую вкладку
+    if (art.classList.contains('is-ready')) return; // камень уже проступил — отсчёт 2 с не сбиваем
     clearTimeout(safety);
     art.classList.remove('is-snake');
     art.classList.add('is-ready');
