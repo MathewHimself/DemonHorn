@@ -85,6 +85,31 @@
 .faq__a > p { transition: padding-top 0.4s cubic-bezier(0.22, 0.8, 0.25, 1); }
 .faq__question { transition: color 0.2s ease; }
 
+/* Футер: буквы подписей поднимаются из-под строки одна за другой,
+   рисунок Кернунна проступает следом, когда почти все буквы на месте */
+.footer__word { display: inline-block; white-space: nowrap; overflow: clip; overflow-clip-margin: 0.15em; vertical-align: top; }
+.footer__char { display: inline-block; white-space: pre; }
+
+.footer.is-armed .footer__char {
+  translate: 0 110%;
+  opacity: 0;
+  transition:
+    translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 18ms),
+    opacity 0.4s ease calc(var(--i) * 18ms);
+}
+
+.footer.is-armed .footer__god {
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 40)) scale(0.96); /* transform, а не translate: тот держит центровку */
+  transition:
+    opacity 1.1s ease,
+    transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--chars, 60) * 18ms + 0.25s);
+}
+
+.footer.is-visible .footer__char { translate: 0 0; opacity: 1; }
+.footer.is-visible .footer__god { opacity: 1; transform: none; }
+
 /* Уважаем системную настройку «уменьшить движение» */
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; translate: none; }

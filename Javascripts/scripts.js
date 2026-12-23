@@ -31,6 +31,42 @@
     revealTargets.forEach(onReveal);
   }
 
+  // ---------- Футер: буквы поднимаются снизу, потом проступает Кернунн ----------
+  // Каждую подпись режем на буквы (слова держим целиком, чтобы не рвались
+  // при переносе). Задержка буквы — --i, общая для всех подписей по порядку.
+  const footer = document.querySelector('.footer');
+  if (footer && !reduce && 'IntersectionObserver' in window) {
+    let n = 0;
+    footer.querySelectorAll('p').forEach((p) => {
+      const text = p.textContent;
+      p.setAttribute('aria-label', text);
+      p.textContent = '';
+      text.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part) && !part.includes('\u00a0')) { p.append(' '); return; }
+        const word = document.createElement('span');
+        word.className = 'footer__word';
+        word.setAttribute('aria-hidden', 'true');
+        [...part].forEach((ch) => {
+          const c = document.createElement('span');
+          c.className = 'footer__char';
+          c.textContent = ch;
+          c.style.setProperty('--i', n++);
+          word.append(c);
+        });
+        p.append(word);
+      });
+    });
+    footer.style.setProperty('--chars', n);
+    footer.classList.add('is-armed');
+    const seeFooter = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      footer.classList.add('is-visible');
+      seeFooter.disconnect();
+    }, { threshold: 0.3 });
+    seeFooter.observe(footer);
+  }
+
   // ---------- 2. Ритуал: ролик играет, только пока виден ----------
   const ritual = document.querySelector('.ritual__video');
   if (ritual) {
